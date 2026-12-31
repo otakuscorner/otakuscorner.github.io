@@ -1,579 +1,1031 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Paste your YouTube API key between the quotes on the next line -->
-<script>window.OC_KEY = "AIzaSyBNUT41PyDwQmd0iid4fcSS_SVNtzOaJpo";</script>
-  <meta name="description" content="Otaku's corner (オタクのコーナー) – anime edits aur anime ki information, Shorts aur videos, sab Hindi mein. Official website of the YouTube channel @itsotakus.">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Otaku's corner [オタクのコーナー] | Anime edits & info in Hindi</title>
-<meta name="claude:search" content="Animated homepage for the anime YouTube channel Otaku's corner (オタクのコーナー), written in Hinglish. It opens with a manga-style intro, then shows a living ink drawing of a rainy Akihabara street-corner shop, the channel's subscriber count, its latest uploads (pulled live from YouTube when an API key is added), and a section to join the channel as a member. Black-and-white manga page with red and yellow, speed lines, glowing cards and pop-up sound effects when you tap buttons.">
+<title>Otaku's corner [オタクのコーナー] | Anime edits &amp; info in Hindi</title>
+<meta name="description" content="Otaku's corner (オタクのコーナー) – anime edits aur anime ki information, Shorts aur videos, sab Hindi mein. Official website of the YouTube channel @itsotakus.">
+<meta name="claude:search" content="Futuristic, animated homepage for the anime YouTube channel Otaku's corner (オタクのコーナー), written in Hinglish. A boot-up intro leads to a blood-red moon with targeting rings, a glitching headline, a moving neon grid floor, interactive particles and New Year 2027 fireworks with a countdown, then the channel's latest Shorts and videos in a pop-up player, a 5-question anime quiz and Instagram and membership links. Cyberpunk HUD look in crimson, cyan and black.">
+<meta name="theme-color" content="#09080d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Otaku's corner [オタクのコーナー]">
+<meta property="og:description" content="Anime edits aur anime ki information – Shorts aur videos, sab Hindi mein.">
+<meta property="og:url" content="https://otakuscorner.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309080d'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%23ff2b46'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2336e2ff' stroke-width='3' stroke-dasharray='8 6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Dela+Gothic+One&family=Rampart+One&family=Manrope:wght@400;500;700;800&family=Zen+Kaku+Gothic+New:wght@700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="1-sky.webp">
+<!-- Your YouTube key lives in config.js (one line: window.OC_KEY = "your key";) -->
+<script src="config.js"></script>
 <style>
-:root{color-scheme:light dark;--paper:light-dark(#fffdf7,#141217);--ink:light-dark(#111014,#f6f3ea);--mute:light-dark(#57535e,#bdb7aa);--red:#e5122b;--y:#ffd400;--glow:light-dark(#ffe46b,#7d680e)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#09080d;--bg2:#0f0d15;--card:#14121b;--line:rgba(255,255,255,.09);--ink:#f3eef6;--mute:#a49db2;--red:#ff2b46;--pink:#ff5c8a;--cyan:#36e2ff}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:84px;scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Dela Gothic One","Zen Kaku Gothic New",sans-serif;font-weight:400;line-height:1.05;margin:0}
-h2{font-size:clamp(32px,5vw,50px)}
-a{color:inherit}
-.band{padding-block:clamp(44px,6vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.in{max-width:1240px;margin-inline:auto}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 22px;border:3px solid var(--ink);font:900 17px "Zen Kaku Gothic New",sans-serif;text-decoration:none;background:var(--paper);color:var(--ink);box-shadow:5px 5px 0 var(--ink);transition:box-shadow .12s,transform .12s;cursor:pointer}
-.btn:hover{box-shadow:8px 8px 0 var(--ink);animation:jit .32s}
-.btn:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--ink)}
-.btn.r{background:var(--red);color:#fff}
-.btn svg{width:18px;height:18px;fill:currentColor}
-:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-.note{font-size:13px;color:var(--mute)}
-[hidden]{display:none!important}
-@keyframes jit{25%{transform:translate(-2px,1px) rotate(-1.5deg)}50%{transform:translate(2px,-1px) rotate(1.5deg)}75%{transform:translate(-1px,0) rotate(-.5deg)}}
-@keyframes spin{to{transform:rotate(1turn)}}
-.pop{position:fixed;z-index:60;pointer-events:none;translate:-50% -50%;padding:18px 24px;font:30px/1 "Dela Gothic One",sans-serif;color:var(--red);-webkit-text-stroke:1.5px #111014;paint-order:stroke fill;animation:pop .65s ease-out forwards}
-.pop::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--y);clip-path:polygon(50% 0,61% 30%,95% 16%,72% 46%,100% 62%,66% 66%,74% 100%,50% 78%,26% 100%,33% 66%,0 60%,28% 44%,6% 14%,40% 30%)}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,"Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.hud-t{font-family:"Chakra Petch",Manrope,sans-serif;font-weight:700;line-height:1.02;margin:0;text-transform:uppercase}
+h1,h2{font-family:"Dela Gothic One","Chakra Petch",sans-serif;font-weight:400}
+h2{font-size:clamp(32px,5vw,60px);line-height:1.05;text-shadow:4px 4px 0 #7a0012,0 0 26px rgba(255,43,70,.35);transform:skewX(-5deg);transform-origin:0 100%}
+.hl{color:var(--pink);font-weight:800}
+.hl2{color:var(--cyan);font-weight:800}
+.wmh{position:relative}
+.wm{position:absolute;right:-2%;top:-40%;z-index:-1;font:clamp(80px,13vw,190px)/1 "Rampart One","Zen Kaku Gothic New",sans-serif;color:rgba(255,255,255,.05);white-space:nowrap;pointer-events:none;user-select:none}
+.pop{position:fixed;z-index:95;pointer-events:none;translate:-50% -50%;padding:16px 22px;font:28px/1 "Dela Gothic One",sans-serif;color:#ffd400;-webkit-text-stroke:2px #09080d;paint-order:stroke fill;animation:pop .6s ease-out forwards}
+.pop::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--red);clip-path:polygon(50% 0,61% 30%,95% 16%,72% 46%,100% 62%,66% 66%,74% 100%,50% 78%,26% 100%,33% 66%,0 60%,28% 44%,6% 14%,40% 30%);filter:drop-shadow(0 0 8px rgba(255,43,70,.8))}
 @keyframes pop{0%{transform:scale(.2) rotate(var(--r));opacity:0}25%{transform:scale(1.15) rotate(var(--r));opacity:1}45%{transform:scale(1) rotate(var(--r))}100%{transform:translateY(-40px) rotate(var(--r));opacity:0}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}#intro{display:none!important}}
+a{color:inherit}button{font:inherit;color:inherit}
+.jp{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700}
+.wrap{max-width:1200px;margin-inline:auto;padding-inline:max(5vw,18px)}
+.sec{position:relative;padding-block:clamp(70px,10vw,130px)}
+.lab{display:inline-flex;align-items:center;gap:10px;font:600 14px "Chakra Petch",sans-serif;color:var(--cyan);letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+.lab::before{content:"";width:28px;height:2px;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+.lead{font-size:clamp(16px,1.6vw,18px);color:#d8d1e0;max-width:34em}
+.note{font-size:13px;color:var(--mute)}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border:1px solid rgba(54,226,255,.4);background:rgba(54,226,255,.06);color:var(--ink);font:700 16px "Chakra Petch",sans-serif;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;cursor:pointer;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);transition:background .25s,transform .25s,box-shadow .25s}
+.btn:hover{background:rgba(54,226,255,.16);transform:translateY(-2px)}
+.btn.p{background:var(--red);border-color:var(--red);color:#fff}
+.btn.p:hover{background:#ff4560;box-shadow:0 0 30px rgba(255,43,70,.6)}
+.btn svg{width:18px;height:18px;fill:currentColor;flex:none}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+[hidden]{display:none!important}
+html.js .rv{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+html.js .rv.in{opacity:1;transform:none}
+@keyframes spin{to{transform:rotate(1turn)}}
+@keyframes blink{50%{opacity:.25}}
+#prog{position:fixed;inset:0 0 auto;height:3px;z-index:50;background:linear-gradient(90deg,var(--red),var(--cyan));box-shadow:0 0 12px var(--red);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+#spot{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,43,70,.12),rgba(255,43,70,0));pointer-events:none;z-index:1;will-change:transform;display:none}
+@media (hover:hover) and (pointer:fine){#spot{display:block}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}html.js .rv{opacity:1;transform:none}#boot{display:none!important}}
 </style>
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
+<div id="prog"></div>
+<div id="spot" aria-hidden="true"></div>
 
 <style>
-#intro{position:fixed;inset:0;z-index:50;display:grid;place-items:center;overflow:hidden;background:#111014;color:#fffdf7;cursor:pointer;animation:ishake .32s .62s,iout .55s cubic-bezier(.7,0,.3,1) 2.2s forwards}
-#intro.go{animation:iout .4s cubic-bezier(.7,0,.3,1) forwards}
-.ilines{position:absolute;inset:-60%;background:repeating-conic-gradient(from 0deg,#fffdf7 0 .8deg,transparent .8deg 5deg);opacity:.22;animation:spin 7s linear infinite}
-.iboom{grid-area:1/1;font:clamp(120px,30vw,340px)/1 "Dela Gothic One",sans-serif;color:var(--red);-webkit-text-stroke:5px #fffdf7;paint-order:stroke fill;animation:slam .7s cubic-bezier(.2,1.5,.4,1) .1s both}
-.ilogo{grid-area:1/1;align-self:end;margin-bottom:14vh;padding:12px 20px;background:#fffdf7;color:#111014;border:4px solid var(--red);font:clamp(20px,4vw,40px)/1 "Dela Gothic One",sans-serif;white-space:nowrap;animation:rise .4s ease-out .85s both}
-.ilogo i,.logo i{font-style:normal;color:var(--red)}
-.iskip{position:absolute;right:18px;bottom:16px;font-size:13px;opacity:.7}
-@keyframes slam{0%{transform:scale(3.4) rotate(-14deg);opacity:0}60%{transform:scale(.9) rotate(3deg);opacity:1}100%{transform:scale(1) rotate(-5deg)}}
-@keyframes rise{from{transform:translateY(50px);opacity:0}}
-@keyframes ishake{25%{transform:translate(-8px,5px)}50%{transform:translate(7px,-6px)}75%{transform:translate(-4px,3px)}}
-@keyframes iout{to{transform:translateY(-102%);visibility:hidden}}
+#boot{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:var(--bg);animation:bootout .5s ease 2.4s forwards;cursor:pointer}
+#boot.go{animation:bootout .35s ease forwards}
+@keyframes bootout{to{opacity:0;visibility:hidden}}
+.bw{width:min(420px,80vw);text-align:center}
+.bl{font:clamp(28px,6.4vw,48px)/1.05 "Dela Gothic One",sans-serif;letter-spacing:.02em;text-shadow:4px 4px 0 #7a0012,0 0 24px rgba(255,43,70,.6);transform:skewX(-6deg)}
+.bl i{font-style:normal;color:var(--red)}
+.bb{height:3px;margin:26px 0 14px;background:rgba(255,255,255,.08);overflow:hidden}
+.bb i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--cyan));box-shadow:0 0 14px var(--cyan);transform-origin:0 50%;animation:bfill 1.9s cubic-bezier(.6,0,.2,1) .2s both}
+@keyframes bfill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.bt{font:600 13px "Chakra Petch",sans-serif;letter-spacing:.14em;color:var(--cyan)}
 </style>
-<div id="intro" aria-hidden="true">
-  <div class="ilines"></div>
-  <div class="iboom">ドン</div>
-  <div class="ilogo"><i>「</i>OTAKU'S CORNER<i>」</i></div>
-  <span class="iskip">Tap to skip</span>
-</div>
-<script>try{if(sessionStorage.getItem("oc-intro"))document.getElementById("intro").remove();else sessionStorage.setItem("oc-intro","1")}catch(e){}</script>
-
-<style>
-nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;padding:10px max(5vw,16px);border-bottom:3px solid var(--ink);background:var(--paper)}
-@media(min-width:900px){nav{position:sticky;top:0;z-index:5}}
-.logo{font:clamp(18px,2.4vw,22px)/1 "Dela Gothic One",sans-serif;text-decoration:none;white-space:nowrap;padding:10px 0}
-.links{display:flex;gap:2px;overflow-x:auto;order:3;flex-basis:100%;margin-inline:-12px}
-.links a{flex:none;display:flex;align-items:center;padding:0 12px;min-height:44px;font-weight:700;text-decoration:none}
-.links a:hover{background:var(--ink);color:var(--paper)}
-nav .btn{margin-left:auto;min-height:44px;padding:0 16px;font-size:15px;box-shadow:3px 3px 0 var(--ink)}
-@media(min-width:900px){.links{order:0;flex-basis:auto;margin:0}}
-@media(max-width:599px){nav .btn{display:none}}
-</style>
-<nav aria-label="Main">
-  <a class="logo" href="#top"><i>「</i>OTAKU'S CORNER<i>」</i></a>
-  <div class="links">
-    <a href="#about">About</a>
-    <a href="#latest">Latest</a>
-    <a href="#join">Join</a>
+<div id="boot" aria-hidden="true">
+  <div class="bw">
+    <div class="bl">OTAKU'S <i>CORNER</i></div>
+    <div class="bb"><i></i></div>
+    <div class="bt" id="bt">INITIALIZING SYSTEM…</div>
   </div>
-  <a class="btn r" href="https://www.youtube.com/@itsotakus?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a>
-</nav>
+</div>
+<script>try{if(sessionStorage.getItem("oc-boot"))document.getElementById("boot").remove();else sessionStorage.setItem("oc-boot","1")}catch(e){}</script>
 
 <style>
-#top{overflow:hidden}
-.hero{display:grid;gap:clamp(30px,4vw,60px);align-items:center;grid-template-columns:minmax(0,1fr)}
-@media(min-width:900px){.hero{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
-.hero h1{font-size:clamp(44px,11vw,72px);line-height:.98;text-shadow:4px 4px 0 var(--red)}
-@media(min-width:900px){.hero h1{font-size:clamp(40px,4.6vw,66px)}}
-.hero h1 span{display:block}
-.hero .jp{font-size:.4em;color:var(--red);text-shadow:none;margin-top:14px}
-.hero p{font-size:clamp(17px,1.6vw,19px);max-width:30em;margin:20px 0 30px}
-.cta{display:flex;flex-wrap:wrap;gap:18px}
-.panel{position:relative;margin:0;transform:rotate(1deg)}
-.panel::before{content:"";position:absolute;inset:-18%;z-index:-1;background:repeating-conic-gradient(from 0deg,var(--ink) 0 1deg,transparent 1deg 6deg);opacity:.1;-webkit-mask:radial-gradient(closest-side,#000 55%,transparent);mask:radial-gradient(closest-side,#000 55%,transparent);animation:spin 90s linear infinite}
-.panel svg{display:block;width:100%;height:auto}
-.rain{animation:rain .55s linear infinite}
-@keyframes rain{to{transform:translateY(130px)}}
-.c1{animation:drift 46s linear infinite;animation-delay:-14s}
-.c2{animation:drift 64s linear infinite;animation-delay:-40s}
-@keyframes drift{from{transform:translateX(-140px)}to{transform:translateX(640px)}}
-.mglow{animation:pulse 3s ease-in-out infinite}
-@keyframes pulse{50%{opacity:.45}}
-.flk{animation:flk 3.6s infinite}
-@keyframes flk{0%,17%,23%,60%,66%,72%,100%{opacity:1}19%,21%,63%,69%{opacity:.3}}
-.sway{transform-box:view-box;transform-origin:582px 210px;animation:sway 3.2s ease-in-out infinite}
-@keyframes sway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
-.tail{transform-box:fill-box;transform-origin:0 100%;animation:wag 1.6s ease-in-out infinite}
-@keyframes wag{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(14deg)}}
-.eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.2s infinite}
-@keyframes blink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.1)}}
-.led{animation:led 1.2s steps(1) infinite}.led:nth-child(2){animation-delay:.4s}.led:nth-child(3){animation-delay:.8s}
-@keyframes led{50%{opacity:.2}}
-.bob{animation:bob 2.4s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-5px)}}
-.sw1{animation:sw 6s infinite}.sw2{animation:sw 6s -3s infinite}
-@keyframes sw{0%,45%{opacity:1}50%,95%{opacity:0}100%{opacity:1}}
-.nya{transform-box:fill-box;transform-origin:center;animation:nya 2.4s ease-in-out infinite}
-@keyframes nya{0%,70%,100%{transform:scale(1) rotate(14deg)}80%{transform:scale(1.35) rotate(8deg)}}
+.nav{position:fixed;inset:0 0 auto;z-index:40;border-bottom:1px solid transparent;transition:background .3s,border-color .3s}
+.nav.solid{background:rgba(9,8,13,.9);border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:28px;min-height:68px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font:700 18px "Chakra Petch",sans-serif;letter-spacing:.06em;white-space:nowrap}
+.logo i{position:relative;width:16px;height:16px;border-radius:50%;background:var(--red);box-shadow:0 0 14px var(--red)}
+.logo i::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px dashed var(--cyan);animation:spin 6s linear infinite}
+.links{display:flex;gap:6px;margin-left:auto}
+.links a{position:relative;padding:10px 12px;text-decoration:none;font:600 15px "Chakra Petch",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#d9d2e2}
+.links a::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;background:var(--cyan);box-shadow:0 0 8px var(--cyan);transform:scaleX(0);transition:transform .3s}
+.links a:hover::after{transform:scaleX(1)}
+.nav .btn{min-height:44px;padding:0 18px;font-size:14px}
+@media(max-width:760px){.links{display:none}.nav .btn{margin-left:auto}}
 </style>
-<header class="band" id="top">
-  <div class="in hero">
-    <div>
-      <h1><span>OTAKU'S</span><span>CORNER</span><span class="jp">オタクのコーナー</span></h1>
-      <p>Anime edits aur anime ki information — Shorts aur videos, sab Hindi mein.</p>
-      <div class="cta">
-        <a class="btn r" href="https://www.youtube.com/@itsotakus?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Subscribe on YouTube</a>
-        <a class="btn" href="#join">Member bano</a>
-      </div>
-    </div>
-
-    <figure class="panel">
-      <svg viewBox="0 0 600 520" role="img" aria-labelledby="pt">
-        <title id="pt">Animated ink drawing of a rainy Akihabara street-corner shop at night, with a black cat on a vending machine saying “Subscribe kiya?”</title>
-        <defs>
-          <pattern id="d1" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.3" fill="var(--ink)"/></pattern>
-          <pattern id="d2" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1.4" fill="var(--ink)"/></pattern>
-          <pattern id="aw" x="262" y="0" width="26" height="40" patternUnits="userSpaceOnUse"><rect width="13" height="40" fill="var(--red)"/></pattern>
-          <radialGradient id="mg"><stop offset=".5" stop-color="#ffd400" stop-opacity=".55"/><stop offset="1" stop-color="#ffd400" stop-opacity="0"/></radialGradient>
-          <radialGradient id="sg"><stop offset="0" stop-color="#e5122b" stop-opacity=".5"/><stop offset="1" stop-color="#e5122b" stop-opacity="0"/></radialGradient>
-          <clipPath id="cp"><rect x="5" y="5" width="590" height="510"/></clipPath>
-        </defs>
-        <g clip-path="url(#cp)" stroke-linejoin="round">
-          <rect width="600" height="520" fill="var(--paper)"/>
-          <rect width="600" height="150" fill="url(#d2)" opacity=".5"/>
-          <rect y="150" width="600" height="150" fill="url(#d1)" opacity=".28"/>
-
-          <!-- moon -->
-          <circle class="mglow" cx="410" cy="82" r="86" fill="url(#mg)"/>
-          <circle cx="410" cy="82" r="44" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/>
-          <circle cx="396" cy="72" r="7" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
-          <circle cx="424" cy="96" r="5" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
-
-          <!-- drifting clouds -->
-          <g class="c1"><path transform="translate(0 52)" d="M0 40a16 16 0 0 1 16-18a22 22 0 0 1 40-10a18 18 0 0 1 34 6a14 14 0 0 1 20 22Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/></g>
-          <g class="c2"><path transform="translate(0 112) scale(.7)" d="M0 40a16 16 0 0 1 16-18a22 22 0 0 1 40-10a18 18 0 0 1 34 6a14 14 0 0 1 20 22Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="4"/></g>
-
-          <!-- far skyline -->
-          <path d="M0 440V210H44V184H96V226H132V150H196V170H236V128H300V158H352V140H392V164H448V132H520V150H560V112H600V440Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/>
-          <path d="M0 440V210H44V184H96V226H132V150H196V170H236V128H300V158H352V140H392V164H448V132H520V150H560V112H600V440Z" fill="url(#d1)" opacity=".45"/>
-          <g fill="var(--y)" stroke="var(--ink)" stroke-width="1">
-            <rect x="14" y="230" width="8" height="10"/><rect x="28" y="252" width="8" height="10"/><rect x="58" y="200" width="8" height="10"/>
-            <rect x="104" y="244" width="8" height="10"/><rect x="250" y="142" width="8" height="10"/><rect class="led" x="266" y="142" width="8" height="10"/>
-            <rect x="460" y="146" width="8" height="10"/><rect x="574" y="126" width="8" height="10"/><rect x="574" y="146" width="8" height="10"/>
-          </g>
-
-          <!-- wires -->
-          <path d="M40 74Q330 150 600 98M112 74Q360 158 600 126M48 103Q300 176 600 160" fill="none" stroke="var(--ink)" stroke-width="2"/>
-
-          <!-- building side -->
-          <path d="M140 216L250 184V470L140 452Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/>
-          <path d="M140 216L250 184V470L140 452Z" fill="url(#d2)" opacity=".55"/>
-          <path d="M158 252L230 232V278L158 296Z" fill="var(--glow)" stroke="var(--ink)" stroke-width="3"/>
-
-          <!-- building front -->
-          <rect x="250" y="184" width="312" height="286" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/>
-          <path d="M136 218L250 182H566" fill="none" stroke="var(--ink)" stroke-width="9"/>
-          <path d="M500 178v-8M536 178v-8" stroke="var(--ink)" stroke-width="3"/>
-          <rect x="490" y="140" width="56" height="32" rx="4" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/>
-          <path d="M490 156H546" stroke="var(--ink)" stroke-width="2"/>
-
-          <!-- flickering sign -->
-          <ellipse class="flk" cx="406" cy="225" rx="200" ry="66" fill="url(#sg)"/>
-          <rect x="268" y="198" width="276" height="54" fill="var(--red)" stroke="var(--ink)" stroke-width="3"/>
-          <text class="flk" x="406" y="235" text-anchor="middle" font-family="'Dela Gothic One',sans-serif" font-size="26" fill="#fff">オタクのコーナー</text>
-
-          <!-- awning -->
-          <rect x="262" y="262" width="286" height="22" fill="url(#aw)" stroke="var(--ink)" stroke-width="3"/>
-          <path d="M262 284a13 13 0 0 0 26 0a13 13 0 0 0 26 0a13 13 0 0 0 26 0a13 13 0 0 0 26 0a13 13 0 0 0 26 0a13 13 0 0 0 26 0a13 13 0 0 0 26 0a13 13 0 0 0 26 0a13 13 0 0 0 26 0a13 13 0 0 0 26 0a13 13 0 0 0 26 0Z" fill="url(#aw)" stroke="var(--ink)" stroke-width="3"/>
-
-          <!-- shop window -->
-          <rect x="280" y="306" width="184" height="138" fill="var(--glow)"/>
-          <g stroke="var(--ink)" stroke-width="1.5">
-            <rect x="286" y="322" width="10" height="30" fill="var(--red)"/><rect x="297" y="318" width="9" height="34" fill="var(--ink)"/><rect x="307" y="324" width="11" height="28" fill="var(--y)"/><rect x="319" y="320" width="9" height="32" fill="var(--paper)"/><rect x="329" y="322" width="10" height="30" fill="var(--red)"/><rect x="340" y="326" width="9" height="26" fill="var(--ink)"/>
-            <path d="M352 352L360 322L368 324L360 352Z" fill="var(--y)"/>
-            <rect x="378" y="320" width="10" height="32" fill="var(--ink)"/><rect x="389" y="324" width="10" height="28" fill="var(--red)"/><rect x="400" y="318" width="9" height="34" fill="var(--y)"/><rect x="410" y="322" width="10" height="30" fill="var(--ink)"/><rect x="421" y="326" width="9" height="26" fill="var(--paper)"/><rect x="431" y="320" width="11" height="32" fill="var(--red)"/><rect x="443" y="322" width="9" height="30" fill="var(--ink)"/><rect x="453" y="324" width="8" height="28" fill="var(--y)"/>
-            <rect x="286" y="368" width="11" height="32" fill="var(--y)"/><rect x="298" y="372" width="9" height="28" fill="var(--ink)"/><rect x="308" y="366" width="10" height="34" fill="var(--red)"/><rect x="319" y="370" width="9" height="30" fill="var(--paper)"/><rect x="329" y="372" width="10" height="28" fill="var(--ink)"/><rect x="340" y="368" width="10" height="32" fill="var(--y)"/><rect x="351" y="370" width="9" height="30" fill="var(--red)"/>
-            <rect x="378" y="370" width="10" height="30" fill="var(--red)"/><rect x="389" y="366" width="9" height="34" fill="var(--paper)"/><rect x="399" y="372" width="10" height="28" fill="var(--ink)"/><rect x="410" y="368" width="11" height="32" fill="var(--y)"/><rect x="422" y="370" width="9" height="30" fill="var(--red)"/><rect x="432" y="374" width="10" height="26" fill="var(--ink)"/><rect x="443" y="368" width="9" height="32" fill="var(--red)"/><rect x="453" y="370" width="8" height="30" fill="var(--paper)"/>
-            <rect x="298" y="428" width="44" height="8" fill="var(--red)"/><rect x="300" y="420" width="40" height="8" fill="var(--paper)"/><rect x="296" y="412" width="46" height="8" fill="var(--ink)"/>
-          </g>
-          <rect x="380" y="410" width="62" height="24" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/>
-          <text class="flk" x="411" y="428" text-anchor="middle" font-family="'Dela Gothic One',sans-serif" font-size="14" fill="var(--red)">営業中</text>
-          <path d="M280 352H464M280 400H464M372 306V444" stroke="var(--ink)" stroke-width="3"/>
-          <path d="M300 440L336 310M318 440L348 330" stroke="var(--paper)" stroke-width="5" opacity=".55"/>
-          <rect x="280" y="306" width="184" height="138" fill="none" stroke="var(--ink)" stroke-width="4"/>
-
-          <!-- door + noren -->
-          <rect x="478" y="306" width="68" height="164" fill="var(--glow)" stroke="var(--ink)" stroke-width="4"/>
-          <path d="M512 306V470" stroke="var(--ink)" stroke-width="3"/>
-          <rect x="503" y="384" width="3" height="20" fill="var(--ink)"/><rect x="518" y="384" width="3" height="20" fill="var(--ink)"/>
-          <rect x="472" y="300" width="80" height="40" fill="var(--red)" stroke="var(--ink)" stroke-width="3"/>
-          <path d="M498.7 312V340M525.3 312V340" stroke="var(--ink)" stroke-width="3"/>
-          <path d="M468 300H556" stroke="var(--ink)" stroke-width="5"/>
-          <g font-family="'Dela Gothic One',sans-serif" font-size="15" fill="#fff" text-anchor="middle"><text x="485.5" y="332">マ</text><text x="512" y="332">ン</text><text x="538.5" y="332">ガ</text></g>
-
-          <!-- swinging lantern -->
-          <path d="M562 210H582" fill="none" stroke="var(--ink)" stroke-width="3"/>
-          <g class="sway">
-            <circle cx="580" cy="252" r="36" fill="url(#sg)"/>
-            <path d="M582 210V226" stroke="var(--ink)" stroke-width="3"/>
-            <rect x="572" y="224" width="16" height="6" fill="var(--ink)"/>
-            <ellipse cx="580" cy="252" rx="17" ry="24" fill="var(--red)" stroke="var(--ink)" stroke-width="3"/>
-            <ellipse cx="580" cy="252" rx="8" ry="24" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
-            <path d="M564 244H596M564 260H596" stroke="var(--ink)" stroke-width="1.5"/>
-            <rect x="572" y="274" width="16" height="6" fill="var(--ink)"/>
-          </g>
-
-          <!-- ground + road -->
-          <path d="M0 434L140 452L250 470H600V520H0Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/>
-          <path d="M34 474L44 440M96 484L104 446M170 492L184 458M310 494L316 470M430 494L434 470M540 494L544 470" stroke="var(--ink)" stroke-width="1.5" opacity=".5"/>
-          <path d="M0 496H600V520H0Z" fill="var(--ink)"/>
-          <path d="M10 509H600" stroke="var(--paper)" stroke-width="3" stroke-dasharray="26 18"/>
-
-          <!-- pole -->
-          <rect x="68" y="28" width="15" height="462" fill="var(--ink)"/>
-          <rect x="78" y="28" width="3" height="462" fill="var(--paper)" opacity=".45"/>
-          <rect x="40" y="70" width="72" height="8" fill="var(--ink)"/>
-          <rect x="48" y="99" width="56" height="7" fill="var(--ink)"/>
-          <rect x="84" y="128" width="22" height="36" rx="4" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/>
-          <rect x="58" y="300" width="35" height="72" fill="var(--y)" stroke="var(--ink)" stroke-width="2.5"/>
-          <g font-family="'Dela Gothic One',sans-serif" font-size="17" fill="#111014" text-anchor="middle"><text x="75.5" y="322">秋</text><text x="75.5" y="343">葉</text><text x="75.5" y="364">原</text></g>
-
-          <!-- vending machine -->
-          <path d="M166 474L112 484L114 472L166 462Z" fill="var(--ink)" opacity=".25"/>
-          <path d="M158 326L168 320V474L158 470Z" fill="var(--ink)"/>
-          <rect x="168" y="320" width="74" height="154" rx="5" fill="var(--paper)" stroke="var(--ink)" stroke-width="4"/>
-          <rect x="178" y="332" width="54" height="62" fill="var(--glow)" stroke="var(--ink)" stroke-width="2"/>
-          <g stroke="var(--ink)" stroke-width="1.5">
-            <rect x="184" y="338" width="10" height="20" rx="3" fill="var(--red)"/><rect x="200" y="338" width="10" height="20" rx="3" fill="var(--ink)"/><rect x="216" y="338" width="10" height="20" rx="3" fill="var(--paper)"/>
-            <rect x="184" y="366" width="10" height="20" rx="3" fill="var(--paper)"/><rect x="200" y="366" width="10" height="20" rx="3" fill="var(--red)"/><rect x="216" y="366" width="10" height="20" rx="3" fill="var(--ink)"/>
-          </g>
-          <g fill="var(--red)"><circle class="led" cx="189" cy="403" r="3.5"/><circle class="led" cx="205" cy="403" r="3.5"/><circle class="led" cx="221" cy="403" r="3.5"/></g>
-          <rect x="218" y="414" width="8" height="16" fill="var(--ink)"/>
-          <rect x="178" y="446" width="54" height="16" rx="2" fill="var(--ink)"/>
-
-          <!-- cat -->
-          <path class="tail" d="M222 316q24 2 20-24" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
-          <g fill="var(--ink)">
-            <ellipse cx="206" cy="302" rx="17" ry="20"/>
-            <circle cx="206" cy="276" r="13"/>
-            <path d="M195 270L196 254L204 265ZM208 265L216 254L217 270Z"/>
-          </g>
-          <g class="eyes" fill="var(--y)"><ellipse cx="201" cy="275" rx="2.6" ry="3.6"/><ellipse cx="211" cy="275" rx="2.6" ry="3.6"/></g>
-          <text class="nya" x="232" y="262" font-family="'Dela Gothic One',sans-serif" font-size="16" fill="var(--ink)">ニャ</text>
-
-          <!-- rain (lines added by script) -->
-          <g id="rain" class="rain" stroke="var(--ink)" stroke-width="1.4" opacity=".32" stroke-linecap="round"></g>
-
-          <!-- speech bubble -->
-          <g class="bob">
-            <ellipse cx="146" cy="206" rx="78" ry="34" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/>
-            <path d="M174 232L198 264L190 229Z" fill="var(--paper)"/>
-            <path d="M174 237.7L198 264L190 234.1" fill="none" stroke="var(--ink)" stroke-width="3"/>
-            <g text-anchor="middle" font-family="'Zen Kaku Gothic New',sans-serif" font-weight="900" font-size="19" fill="var(--ink)">
-              <text class="sw1" x="146" y="213">Subscribe kiya?</text>
-              <text class="sw2" x="146" y="213" fill="var(--red)">Member bano!</text>
-            </g>
-          </g>
-
-          <!-- narration box -->
-          <rect x="18" y="18" width="244" height="40" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/>
-          <text x="30" y="44" font-family="'Zen Kaku Gothic New',sans-serif" font-weight="700" font-size="16" fill="var(--ink)">Akihabara, raat ke 2 baje…</text>
-        </g>
-        <rect x="5" y="5" width="590" height="510" fill="none" stroke="var(--ink)" stroke-width="6"/>
-      </svg>
-    </figure>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top"><i></i>OTAKU'S CORNER</a>
+    <nav class="links" aria-label="Main">
+      <a href="#aki">Akihabara</a>
+      <a href="#latest">Videos</a>
+      <a href="#quiz">Quiz</a>
+      <a href="#connect">Connect</a>
+    </nav>
+    <a class="btn p" href="https://www.youtube.com/@itsotakus?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a>
   </div>
 </header>
 
 <style>
-.tick{background:var(--y);color:#111014;border-block:3px solid var(--ink);overflow:hidden;white-space:nowrap}
-.trk{display:inline-flex;padding:12px 0;font:clamp(17px,2vw,22px)/1 "Dela Gothic One",sans-serif;animation:tick 30s linear infinite}
-.trk span{padding-right:28px}.trk .s{color:var(--red)}
-@keyframes tick{to{transform:translateX(-50%)}}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;isolation:isolate;background:radial-gradient(60% 55% at 62% 38%,#4a0b16 0,#170910 45%,var(--bg) 80%)}
+.skyw{position:absolute;inset:-6% 0 0;z-index:-5;will-change:transform}
+.sky{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 40%}
+.hud{position:absolute;left:var(--mx,70%);top:var(--my,40%);width:var(--md,40vh);aspect-ratio:1;translate:-50% -50%;pointer-events:none}
+.hud svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.r1{animation:spin 40s linear infinite;will-change:transform}
+.r2{animation:spin 26s linear infinite reverse;will-change:transform}
+.r3{animation:spin 12s linear infinite;will-change:transform}
+.hud .tg{position:absolute;left:90%;top:76%;font:600 clamp(10px,1.1vw,13px) "Chakra Petch",sans-serif;letter-spacing:.12em;color:var(--cyan);white-space:nowrap;text-shadow:0 0 8px rgba(54,226,255,.7)}
+.hud .tg b{display:block;color:#fff;font-size:1.25em}
+#fx{position:absolute;inset:0;z-index:-4;width:100%;height:100%;pointer-events:none}
+.city{position:absolute;left:0;right:0;bottom:26%;z-index:-3;width:100%;height:46%;object-fit:cover;object-position:50% 100%}
+.floor{position:absolute;left:0;right:0;bottom:0;height:26%;z-index:-3;overflow:hidden;perspective:260px;background:linear-gradient(#1a0710,var(--bg));-webkit-mask:linear-gradient(#000 0,#000 60%,transparent);mask:linear-gradient(#000 0,#000 60%,transparent)}
+.floor::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--red);box-shadow:0 0 18px 3px var(--red);z-index:1}
+.fgrid{position:absolute;left:-60%;right:-60%;top:0;height:300%;transform-origin:50% 0;transform:rotateX(62deg);background-image:linear-gradient(rgba(255,43,70,.55) 2px,transparent 2px),linear-gradient(90deg,rgba(54,226,255,.32) 2px,transparent 2px);background-size:64px 64px;animation:gridmv 1.1s linear infinite;will-change:transform}
+@keyframes gridmv{from{transform:rotateX(62deg) translateY(-64px)}to{transform:rotateX(62deg) translateY(0)}}
+.scan{position:absolute;left:0;right:0;top:0;height:120px;z-index:-2;background:linear-gradient(transparent,rgba(54,226,255,.08),transparent);animation:scan 7s linear infinite;pointer-events:none;will-change:transform}
+@keyframes scan{from{transform:translateY(-140px)}to{transform:translateY(110vh)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(9,8,13,.88) 0,rgba(9,8,13,.5) 40%,rgba(9,8,13,0) 68%),repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
+.hero .wrap{width:100%;padding-top:110px;padding-bottom:110px}
+.tagl{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border:1px solid rgba(54,226,255,.35);background:rgba(9,8,13,.6);font:600 13px "Chakra Petch",sans-serif;letter-spacing:.12em;color:var(--cyan);text-transform:uppercase}
+.tagl::before{content:"";width:8px;height:8px;background:var(--red);box-shadow:0 0 10px var(--red);animation:blink 1.2s steps(1) infinite}
+.glitch{position:relative;display:inline-block;font-size:clamp(40px,7.4vw,104px);line-height:1.04;margin:22px 0 0;letter-spacing:.01em;color:#fff;text-shadow:5px 5px 0 #7a0012,0 0 34px rgba(255,43,70,.45);transform:skewX(-6deg);transform-origin:0 100%}
+.glitch .y{display:inline-block;background:linear-gradient(100deg,#ff2b46 0%,#ff2b46 30%,#ffe08a 45%,#ff5c8a 55%,#ff2b46 70%,#ff2b46 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(5px 5px 0 #4d000b);animation:shine 3.2s linear infinite}
+@keyframes shine{from{background-position:100% 0}to{background-position:-150% 0}}
+.bigjp{position:absolute;left:max(2vw,8px);top:14%;z-index:-1;font:clamp(110px,22vw,320px)/.9 "Rampart One","Zen Kaku Gothic New",sans-serif;color:rgba(255,255,255,.07);writing-mode:vertical-rl;pointer-events:none;white-space:nowrap}
+.speed{position:absolute;left:30%;top:42%;width:110vmax;aspect-ratio:1;translate:-50% -50%;z-index:-2;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.5) 0 .6deg,transparent .6deg 5deg);-webkit-mask:radial-gradient(closest-side,transparent 22%,#000 60%,transparent 92%);mask:radial-gradient(closest-side,transparent 22%,#000 60%,transparent 92%);opacity:.09;pointer-events:none}
+.blos{position:absolute;left:0;top:0;width:100%;height:100%;z-index:-2;object-fit:cover;object-position:50% 0;-webkit-mask:linear-gradient(#000 0,#000 30%,transparent 46%);mask:linear-gradient(#000 0,#000 30%,transparent 46%);pointer-events:none}
+@media(max-width:700px){.blos{left:-36%;width:172%;height:auto;aspect-ratio:1672/941;-webkit-mask:linear-gradient(#000 0,#000 40%,transparent 62%);mask:linear-gradient(#000 0,#000 40%,transparent 62%)}}
+.shoot{position:absolute;right:8%;top:10%;z-index:-3;width:180px;height:2px;border-radius:2px;background:linear-gradient(90deg,#fff,rgba(255,255,255,0));opacity:0;transform:rotate(-24deg);animation:shoot 9s ease-in 2s infinite;pointer-events:none;will-change:transform,opacity}
+@keyframes shoot{0%{opacity:0;transform:rotate(-24deg) translateX(0)}2%{opacity:1}11%{opacity:0;transform:rotate(-24deg) translateX(-55vw)}100%{opacity:0;transform:rotate(-24deg) translateX(-55vw)}}
+.bub{position:relative;display:inline-block;margin-bottom:14px;padding:9px 16px;border-radius:22px;background:#fff;color:#09080d;font:15px/1.1 "Dela Gothic One",sans-serif;box-shadow:4px 4px 0 var(--red);animation:bob 2.4s ease-in-out infinite}
+.bub::after{content:"";position:absolute;right:26px;bottom:-11px;border-top:12px solid #fff;border-left:12px solid transparent}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-2deg)}}
+@media(max-width:700px){.hero .rd{right:max(5vw,18px)}.hero .bub{position:absolute;right:0;bottom:18px;margin:0;white-space:nowrap}.bub::after{right:auto;left:-8px;bottom:10px;border-top:10px solid transparent;border-left:0;border-right:12px solid #fff}}
+.half{position:absolute;right:0;bottom:24%;width:46%;height:50%;z-index:-2;background:radial-gradient(rgba(255,43,70,.55) 1.4px,transparent 1.9px) 0 0/9px 9px;-webkit-mask:radial-gradient(ellipse at 100% 100%,#000,transparent 70%);mask:radial-gradient(ellipse at 100% 100%,#000,transparent 70%);opacity:.5;pointer-events:none}
+.glitch::before,.glitch::after{content:attr(data-text);position:absolute;inset:0;pointer-events:none;opacity:0}
+.glitch::before{color:var(--cyan);animation:gl1 4.5s steps(1) infinite}
+.glitch::after{color:var(--red);animation:gl2 4.5s steps(1) infinite}
+@keyframes gl1{0%,88%,100%{opacity:0;transform:none}89%{opacity:.85;transform:translate(-4px,1px);clip-path:inset(10% 0 60% 0)}91%{opacity:.85;transform:translate(3px,-2px);clip-path:inset(55% 0 20% 0)}93%{opacity:.85;transform:translate(-2px,0);clip-path:inset(30% 0 45% 0)}95%{opacity:0}}
+@keyframes gl2{0%,88%,100%{opacity:0;transform:none}90%{opacity:.85;transform:translate(4px,-1px);clip-path:inset(65% 0 10% 0)}92%{opacity:.85;transform:translate(-3px,2px);clip-path:inset(20% 0 62% 0)}94%{opacity:0}}
+.jpl{display:block;margin-top:16px;font:clamp(20px,2.4vw,30px)/1 "Rampart One","Zen Kaku Gothic New",sans-serif;color:var(--pink);letter-spacing:.18em;text-shadow:0 0 16px rgba(255,92,138,.6)}
+.hero .lead{margin:20px 0 28px}
+.cd{display:flex;gap:12px;margin:0 0 30px}
+.cd div{position:relative;min-width:92px;padding:14px 10px 10px;border:1px solid rgba(54,226,255,.35);background:rgba(9,8,13,.65);text-align:center;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.cd b{display:block;font:700 clamp(32px,4.4vw,48px)/1 "Chakra Petch",sans-serif;font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 0 16px rgba(54,226,255,.7)}
+.cd b.t{animation:tick .35s ease}
+@keyframes tick{from{transform:translateY(-8px);opacity:.3}}
+.cd span{font:600 12px "Chakra Petch",sans-serif;letter-spacing:.12em;color:var(--mute);text-transform:uppercase}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
+.rd{position:absolute;right:max(5vw,18px);bottom:30px;text-align:right;font-family:"Chakra Petch",sans-serif}
+.rd .lv{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:12px;letter-spacing:.14em;color:var(--red)}
+.rd .lv::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red);animation:blink 1s steps(1) infinite}
+.rd b{display:block;font-size:clamp(30px,3.6vw,44px);line-height:1.05;font-variant-numeric:tabular-nums;text-shadow:0 0 18px rgba(255,43,70,.5)}
+.rd small{display:block;font-size:12px;letter-spacing:.14em;color:var(--mute)}
+@media(max-width:700px){.hero{align-items:flex-end}.hero .wrap{padding-bottom:130px}.rd{left:max(5vw,18px);right:auto;text-align:left;bottom:26px}.cd div{min-width:0;flex:1}.hero::after{background:linear-gradient(0deg,rgba(9,8,13,.95) 0,rgba(9,8,13,.7) 45%,rgba(9,8,13,.05) 75%),repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}.hud .tg{display:none}}
 </style>
-<div class="tick" aria-hidden="true"><div class="trk" id="trk"><span>オタクのコーナー</span><span class="s">★</span><span>Anime edits</span><span class="s">★</span><span>Anime info</span><span class="s">★</span><span>Hindi Shorts</span><span class="s">★</span><span>Subscribe karo</span><span class="s">★</span></div></div>
+<section class="hero" id="top">
+  <div class="skyw" id="skyw">
+    <img class="sky" id="sky" src="1-sky.webp" alt="" decoding="async" fetchpriority="high" onerror="this.remove()">
+    <div class="hud" id="hud" aria-hidden="true">
+      <svg class="r1" viewBox="0 0 200 200"><circle cx="100" cy="100" r="98" fill="none" stroke="#36e2ff" stroke-opacity=".55" stroke-width=".6" stroke-dasharray="2 4"/><path d="M100 0v8M100 192v8M0 100h8M192 100h8" stroke="#36e2ff" stroke-width="1.2"/></svg>
+      <svg class="r2" viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" fill="none" stroke="#ff2b46" stroke-opacity=".8" stroke-width="1.2" stroke-dasharray="70 18 12 18"/></svg>
+      <svg class="r3" viewBox="0 0 200 200"><circle cx="100" cy="100" r="80" fill="none" stroke="#36e2ff" stroke-opacity=".7" stroke-width="2.2" stroke-dasharray="6 120"/></svg>
+      <svg viewBox="0 0 200 200"><path d="M100 26v14M100 160v14M26 100h14M160 100h14" stroke="#fff" stroke-opacity=".6" stroke-width=".8"/></svg>
+      <div class="tg">TARGET LOCK<b>2027</b>AKIHABARA 35.698° N</div>
+    </div>
+  </div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <img class="city" src="2-city.webp" alt="" decoding="async" onerror="this.remove()">
+  <div class="floor" aria-hidden="true"><div class="fgrid"></div></div>
+  <img class="blos" src="4-front.webp" alt="" decoding="async" onerror="this.remove()">
+  <div class="shoot" aria-hidden="true"></div>
+  <div class="scan" aria-hidden="true"></div>
+  <div class="speed" aria-hidden="true"></div>
+  <div class="half" aria-hidden="true"></div>
+  <div class="bigjp" aria-hidden="true">オタク</div>
+  <div class="wrap">
+    <span class="tagl" id="kick">Anime // Hindi mein</span>
+    <h1 class="glitch" id="h1" data-text="OTAKU'S CORNER">OTAKU'S CORNER</h1>
+    <span class="jpl">オタクのコーナー</span>
+    <p class="lead" id="lead"><span class="hl">Anime edits</span> aur <span class="hl">anime ki information</span> — Shorts aur videos, sab <span class="hl2">Hindi mein</span>.</p>
+    <div class="cd" id="cd" hidden>
+      <div><b id="cdh">00</b><span>Ghante</span></div>
+      <div><b id="cdm">00</b><span>Minute</span></div>
+      <div><b id="cds">00</b><span>Second</span></div>
+    </div>
+    <div class="cta">
+      <a class="btn p" href="https://www.youtube.com/@itsotakus?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Subscribe</a>
+      <a class="btn" href="#latest">Latest videos</a>
+    </div>
+  </div>
+  <div class="rd"><span class="bub" aria-hidden="true">Subscribe kiya?</span><br><span class="lv">LIVE</span><b><span id="subs">46,820</span><span id="plus"></span></b><small>SUBSCRIBERS</small></div>
+</section>
+<script>
+(function(){try{
+  var n=new Date(),s=new Date(2026,11,26),m=new Date(2027,0,1),e=new Date(2027,0,8);
+  if(n<s||n>=e)return;
+  document.documentElement.classList.add("ny");
+  var k=document.getElementById("kick"),h=document.getElementById("h1"),l=document.getElementById("lead");
+  if(n<m){k.textContent="Countdown // 31.12.2026";h.innerHTML='<span class="y">2027</span> aa raha hai';h.setAttribute("data-text","2027 aa raha hai");l.innerHTML="<span class=\"hl\">Otaku's corner family</span> ke saath naye saal ka swagat karo. Midnight tak bas <span class=\"hl2\">itna time</span> bacha hai:";document.getElementById("cd").hidden=false;}
+  else{k.textContent="Naya Saal Mubarak";h.innerHTML='Happy New Year <span class="y">2027</span>';h.setAttribute("data-text","Happy New Year 2027");l.innerHTML="Pura saal saath dene ke liye <span class=\"hl\">shukriya</span>. 2027 mein aur zyada <span class=\"hl2\">anime, edits aur masti</span>.";}
+}catch(x){}})();
+</script>
 
 <style>
-#about{--ink:#111014;--paper:#fffdf7;background:#111014;color:#fffdf7}
-.ab{display:grid;gap:clamp(32px,5vw,72px);grid-template-columns:minmax(0,1fr);align-items:center}
-@media(min-width:900px){.ab{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
-.num{font:clamp(64px,12vw,150px)/1 "Dela Gothic One",sans-serif;color:var(--y);text-shadow:6px 6px 0 var(--red);font-variant-numeric:tabular-nums}
-.stat p{font-size:19px;font-weight:700;margin:14px 0 0}
-.ab h2+p{font-size:18px;max-width:32em;margin:16px 0 28px}
-.tri{list-style:none;margin:0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
-.tri li{position:relative;overflow:hidden;border:3px solid #fffdf7;padding:18px 18px 22px;transform:rotate(var(--t))}
-.tri h3{font-size:22px;margin-bottom:8px;position:relative}
-.tri p{margin:0;position:relative;color:#e9e4d6}
-.tri b{position:absolute;right:6px;bottom:-10px;font:64px/1 "Dela Gothic One",sans-serif;font-weight:400;opacity:.16}
-.tri li:nth-child(2){background:var(--red)}
+.tick{position:relative;overflow:hidden;border-block:1px solid var(--line);background:var(--bg2);white-space:nowrap}
+.trk{display:inline-flex;padding:16px 0;font:clamp(20px,2.6vw,30px)/1 "Dela Gothic One",sans-serif;letter-spacing:.04em;text-transform:uppercase;animation:mq 26s linear infinite;will-change:transform}
+.trk span{padding-right:34px;color:transparent;-webkit-text-stroke:1px rgba(243,238,246,.6)}
+.trk span:nth-child(4n+1){color:var(--red);-webkit-text-stroke:0;text-shadow:0 0 16px rgba(255,43,70,.6)}
+.trk em{font-style:normal;padding-right:34px;color:var(--cyan);-webkit-text-stroke:0}
+@keyframes mq{to{transform:translateX(-50%)}}
 </style>
-<section class="band" id="about">
-  <div class="in ab">
-    <div class="stat">
-      <div class="num"><span id="subs" data-n="46820">46,820</span><span id="plus"></span></div>
-      <p>subscribers, aur Otaku family badhti ja rahi hai.</p>
+<div class="tick" aria-hidden="true"><div class="trk" id="trk"><span>Anime</span><em>ドン!</em><span>Edits</span><em>✦</em><span>Shorts</span><em>キラン</em><span>Akihabara</span><em>秋葉原</em><span>Hindi</span><em>✦</em><span>2027</span><em>ゴゴゴ</em><span>オタクのコーナー</span><em>✦</em></div></div>
+
+<style>
+.hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px 40px;margin-bottom:36px}
+.hd .lead{margin:12px 0 0}
+.tabs{position:relative;display:inline-flex;padding:5px;border:1px solid var(--line);background:var(--bg2)}
+.tabs i{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);background:var(--red);box-shadow:0 0 18px rgba(255,43,70,.5);transition:transform .35s cubic-bezier(.3,1.3,.5,1)}
+.tabs.v i{transform:translateX(100%)}
+.tab{position:relative;min-height:44px;min-width:110px;padding:0 20px;border:0;background:none;font:700 15px "Chakra Petch",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);cursor:pointer;transition:color .25s}
+.tab[aria-selected=true]{color:#fff}
+.neon{position:relative;display:block;padding:1.5px;overflow:hidden;isolation:isolate}
+.neon::before{content:"";position:absolute;left:50%;top:50%;width:200%;aspect-ratio:1;translate:-50% -50%;z-index:-1;background:conic-gradient(from 0deg,transparent 0 62%,var(--red) 76%,var(--cyan) 88%,transparent 100%);animation:spin 5s linear infinite;will-change:transform}
+.neon::after{content:"";position:absolute;inset:0;z-index:-2;background:var(--line)}
+.feat{display:grid;grid-template-columns:minmax(0,1fr);width:100%;padding:0;border:0;background:var(--card);text-align:left;cursor:pointer}
+@media(min-width:780px){.feat{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.feat.s{grid-template-columns:minmax(0,300px) minmax(0,1fr)}}
+.feat .fb{display:flex;flex-direction:column;justify-content:center;gap:14px;padding:clamp(22px,3.4vw,48px)}
+.feat strong{font:clamp(24px,3vw,38px)/1.12 "Dela Gothic One",sans-serif;text-shadow:3px 3px 0 #7a0012}
+.tag{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:5px 12px;background:var(--red);color:#fff;font:700 13px "Chakra Petch",sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.tag::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff;animation:blink 1s steps(1) infinite}
+.th{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:radial-gradient(circle at 50% 40%,#3a0b15,#120f18)}
+.th.s{aspect-ratio:9/16}
+@media(max-width:779px){.feat.s .th{aspect-ratio:4/5}}
+.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.th::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(9,8,13,.7));pointer-events:none}
+.play{position:absolute;left:50%;top:50%;z-index:1;width:62px;height:62px;translate:-50% -50%;border-radius:50%;background:rgba(255,43,70,.92);display:grid;place-items:center;box-shadow:0 0 0 0 rgba(255,43,70,.6);animation:ring 2s ease-out infinite}
+.play::after{content:"";margin-left:4px;border-left:17px solid #fff;border-block:11px solid transparent}
+@keyframes ring{70%{box-shadow:0 0 0 18px rgba(255,43,70,0)}100%{box-shadow:0 0 0 0 rgba(255,43,70,0)}}
+.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));margin-top:36px;perspective:900px}
+.grid.s{grid-template-columns:repeat(auto-fill,minmax(min(46%,180px),1fr));gap:16px}
+.card{position:relative;display:flex;flex-direction:column;padding:0;border:1px solid var(--line);background:var(--card);text-align:left;cursor:pointer;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .2s ease-out,border-color .3s,box-shadow .3s;animation:cin .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 60ms)}
+@keyframes cin{from{opacity:0;transform:translateY(30px) scale(.96)}}
+.card:hover{border-color:rgba(54,226,255,.6);box-shadow:0 0 30px rgba(54,226,255,.15)}
+.card:hover img{transform:scale(1.07)}
+.card::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.14),transparent 45%);opacity:0;transition:opacity .3s}
+.card:hover::before{opacity:1}
+.card .play{width:46px;height:46px;opacity:0;animation:none;transition:opacity .3s}
+.card .play::after{border-left-width:13px;border-block-width:8px;margin-left:3px}
+.card:hover .play,.card:focus-visible .play{opacity:1}
+.cb{display:flex;flex-direction:column;gap:6px;padding:14px 16px 16px}
+.cb strong{font-size:15px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.more{display:flex;justify-content:center;margin-top:36px}
+.links2{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
+</style>
+<style>
+#aki{position:relative;isolation:isolate;overflow:hidden;background:var(--bg)}
+.akib{position:relative;width:100%;aspect-ratio:1672/941;max-height:92vh;container-type:size;overflow:hidden}
+.kb{position:absolute;inset:0;animation:kb 20s ease-in-out infinite alternate;will-change:transform}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.07) translate(-1%,-1%)}}
+.kb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sgn{position:absolute;left:16.5%;right:16.3%;top:30.3%;height:11.1%;display:grid;place-items:center;font:7.4cqh/1 "Dela Gothic One","Zen Kaku Gothic New",sans-serif;letter-spacing:.06em;color:#fff6e0;text-shadow:0 0 .35em rgba(255,214,140,.9),0 .06em 0 #6d000f;white-space:nowrap;animation:flk 4s infinite}
+@keyframes flk{0%,17%,23%,60%,66%,72%,100%{opacity:1}19%,21%,63%,69%{opacity:.45}}
+.lgl{position:absolute;width:12%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,120,60,.6),rgba(255,120,60,0));animation:lant 2.6s ease-in-out infinite}
+.lgl.b{animation-delay:-1.3s}
+@keyframes lant{50%{opacity:.5;transform:scale(.88)}}
+.dgl{position:absolute;left:42%;width:16%;top:60%;height:20%;background:radial-gradient(closest-side,rgba(255,214,140,.5),rgba(255,214,140,0));animation:lant 3.4s ease-in-out infinite}
+.neo{position:absolute;left:3.5%;top:12%;display:flex;flex-direction:column;align-items:center;gap:.08em;padding:.35em .22em;font:6.2cqh/1 "Dela Gothic One","Zen Kaku Gothic New",sans-serif;color:#fff;background:rgba(9,8,13,.55);border:.12em solid var(--cyan);box-shadow:0 0 .5em rgba(54,226,255,.8),inset 0 0 .4em rgba(54,226,255,.5);text-shadow:0 0 .3em var(--cyan),0 0 .7em var(--cyan);animation:flk 5.2s -2s infinite}
+.neo.r{left:auto;right:3.5%;top:16%;border-color:var(--pink);box-shadow:0 0 .5em rgba(255,92,138,.8),inset 0 0 .4em rgba(255,92,138,.5);text-shadow:0 0 .3em var(--pink),0 0 .7em var(--pink);animation-delay:-3.4s}
+.rainx{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:.22}
+.rainx::before{content:"";position:absolute;left:0;right:0;top:-120px;height:calc(100% + 120px);background:#dfe8ff;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M12 4l-3 15M46 30l-3 15M80 8l-3 15M106 52l-3 15M26 70l-3 15M64 90l-3 15M98 98l-3 15M10 100l-3 15M52 58l-3 15M88 38l-3 15' stroke='%23000' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E") 0 0/120px 120px;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M12 4l-3 15M46 30l-3 15M80 8l-3 15M106 52l-3 15M26 70l-3 15M64 90l-3 15M98 98l-3 15M10 100l-3 15M52 58l-3 15M88 38l-3 15' stroke='%23000' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E") 0 0/120px 120px;animation:rainx .45s linear infinite;will-change:transform}
+@keyframes rainx{to{transform:translateY(120px)}}
+.akib::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(9,8,13,.88) 0,rgba(9,8,13,.35) 34%,rgba(9,8,13,0) 55%),linear-gradient(0deg,var(--bg) 0,rgba(9,8,13,0) 22%),linear-gradient(180deg,var(--bg) 0,rgba(9,8,13,0) 14%)}
+.akt{position:absolute;left:0;right:0;bottom:12%;z-index:2}
+.narr{display:inline-block;padding:6px 14px;margin-bottom:16px;background:#fff;color:#09080d;font:15px/1.2 "Dela Gothic One",sans-serif;box-shadow:4px 4px 0 var(--red);transform:skewX(-6deg)}
+.akt .lead{margin:16px 0 26px;max-width:28em}
+@media(max-width:760px){.akib{aspect-ratio:4/3;max-height:none}.kb img{object-position:50% 50%}.akt{position:relative;bottom:auto;padding-block:26px 10px}.akib::after{background:linear-gradient(0deg,var(--bg) 0,rgba(9,8,13,0) 30%),linear-gradient(180deg,var(--bg) 0,rgba(9,8,13,0) 14%)}.sgn{left:5.4%;right:5.1%}.lgl{left:35.7%!important}.lgl.b{left:64.4%!important}.dgl{left:39.3%;width:21.3%}.neo{font-size:7cqh}}
+</style>
+<section id="aki">
+  <div class="akib" aria-hidden="true">
+    <div class="kb">
+      <img src="3-shop.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()">
+      <div class="sgn">オタクのコーナー</div>
+      <span class="lgl" style="left:39.3%;top:57.4%"></span>
+      <span class="lgl b" style="left:60.8%;top:57.4%"></span>
+      <span class="dgl"></span>
+      <div class="neo"><span>ア</span><span>ニ</span><span>メ</span></div>
+      <div class="neo r"><span>秋</span><span>葉</span><span>原</span></div>
     </div>
-    <div>
-      <h2>Otaku's corner ke baare mein</h2>
-      <p>Yahan milte hain anime edits aur anime ki information. Chhote Shorts se lekar poori videos tak, sab Hindi mein.</p>
-      <ul class="tri">
-        <li style="--t:-1deg"><b aria-hidden="true">キラン</b><h3>Anime edits</h3><p>Favourite scenes, naye andaaz mein.</p></li>
-        <li style="--t:.8deg"><b aria-hidden="true">ゴゴゴ</b><h3>Anime info</h3><p>Characters, powers aur stories ka breakdown.</p></li>
-        <li style="--t:-.6deg"><b aria-hidden="true">シュッ</b><h3>Hindi Shorts</h3><p>Ek minute mein poori baat.</p></li>
-      </ul>
+    <div class="rainx"></div>
+  </div>
+  <div class="akt">
+    <div class="wrap rv">
+      <span class="lab">EP.00 // Akihabara</span><br>
+      <span class="narr">Akihabara, raat ke 2 baje…</span>
+      <h2 class="scr">Akihabara ka apna corner</h2>
+      <p class="lead">Anime, manga aur neon lights ki duniya — yahin se shuru hota hai <span class="hl">Otaku's corner</span>. Dukaan khuli hai, <span class="hl2">andar chalo</span>.</p>
+      <a class="btn p" href="#latest">Andar chalo</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="latest">
+  <div class="wrap">
+    <div class="hd">
+      <div class="rv wmh">
+        <span class="wm" aria-hidden="true">ドウガ</span>
+        <span class="lab">EP.01 // Videos</span>
+        <h2 class="scr" data-scr="Latest uploads">Latest uploads</h2>
+        <p class="lead">Tap karo aur yahin dekho.</p>
+      </div>
+      <div class="tabs rv" role="tablist" aria-label="Upload type" id="tabs" hidden>
+        <i aria-hidden="true"></i>
+        <button class="tab" id="tS" role="tab" aria-selected="true" type="button">Shorts</button>
+        <button class="tab" id="tV" role="tab" aria-selected="false" type="button">Videos</button>
+      </div>
+    </div>
+
+    <div id="st" class="rv">
+      <a class="neon" href="https://www.youtube.com/@itsotakus/shorts" target="_blank" rel="noopener" style="text-decoration:none">
+        <span class="feat s" style="display:grid">
+          <span class="th s"><span class="play" aria-hidden="true"></span></span>
+          <span class="fb"><span class="tag">Latest Short</span><strong>Solo Leveling Fans: Watch These 3</strong><span class="note">YouTube par dekho</span></span>
+        </span>
+      </a>
+      <div class="links2">
+        <a class="btn" href="https://www.youtube.com/@itsotakus/shorts" target="_blank" rel="noopener">Saare Shorts</a>
+        <a class="btn" href="https://www.youtube.com/@itsotakus/videos" target="_blank" rel="noopener">Saari videos</a>
+      </div>
+    </div>
+
+    <div id="live" hidden>
+      <div id="feat" class="rv"></div>
+      <div class="grid s" id="grid" role="tabpanel"></div>
+      <p class="note" id="empty" hidden>Is tab mein abhi kuch nahi mila.</p>
+      <div class="more"><button class="btn" id="more" type="button">Aur dikhao</button></div>
     </div>
   </div>
 </section>
 
 <style>
-.lt{display:grid;gap:clamp(32px,5vw,72px);grid-template-columns:minmax(0,1fr);align-items:center}
-@media(min-width:760px){.lt{grid-template-columns:minmax(0,320px) minmax(0,1fr)}}
-.vc{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;aspect-ratio:9/16;width:min(100%,320px);margin-inline:auto;padding:16px;border:4px solid var(--ink);background:#111014;color:#fffdf7;text-decoration:none;box-shadow:10px 10px 0 var(--red);transition:transform .2s}
-.vc::before{content:"";position:absolute;inset:-60%;z-index:-2;background:repeating-conic-gradient(from 0deg,rgba(255,253,247,.4) 0 1.2deg,transparent 1.2deg 7deg);animation:spin 40s linear infinite}
-.vc::after{content:"";position:absolute;left:50%;top:42%;width:52%;aspect-ratio:1;translate:-50% -50%;z-index:-1;border-radius:50%;background:#111014;box-shadow:0 0 0 6px var(--red)}
-.vc:hover{transform:rotate(-1.5deg) translateY(-6px)}
-.new{align-self:flex-start;background:var(--red);color:#fff;font-weight:900;font-size:14px;padding:4px 10px;animation:ping 1.6s ease-in-out infinite}
-@keyframes ping{50%{box-shadow:0 0 0 7px rgba(229,18,43,.35)}}
-.vc .fx{margin:auto;writing-mode:vertical-rl;font:clamp(46px,6vw,62px)/1 "Dela Gothic One",sans-serif;color:var(--y)}
-.vc h3{font:900 18px/1.3 "Zen Kaku Gothic New",sans-serif;background:#fffdf7;color:#111014;border:2px solid #111014;padding:12px}
-.lr p{font-size:18px;max-width:30em;margin:16px 0 28px}
-.lks{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
-.lk{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:84px;padding:18px 20px;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);text-decoration:none;font:clamp(20px,2.4vw,26px)/1.1 "Dela Gothic One",sans-serif;transition:background .15s,color .15s}
-.lk:hover{background:var(--ink);color:var(--paper);animation:jit .32s}
-.lk svg{width:28px;height:28px;flex:none;fill:none;stroke:currentColor;stroke-width:3}
-.lr .note{margin-top:18px}
-.fh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px;margin-bottom:28px}
-.fh p{margin:12px 0 0;font-size:18px}
-.live{display:inline-flex;align-items:center;gap:8px;font-weight:900;font-size:14px}
-.live::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--red);animation:ping 1.6s ease-in-out infinite}
-.feed{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));margin-bottom:32px}
-.fc{display:flex;flex-direction:column;border:3px solid var(--ink);background:var(--paper);box-shadow:6px 6px 0 var(--ink);text-decoration:none;transition:transform .2s}
-.fc:hover{transform:rotate(-1deg) translateY(-4px)}
-.th{position:relative;overflow:hidden;aspect-ratio:16/9;display:grid;place-items:center;background:repeating-conic-gradient(from 0deg,rgba(255,253,247,.3) 0 1.2deg,transparent 1.2deg 7deg),#111014;border-bottom:3px solid var(--ink)}
-.th b{font:40px/1 "Dela Gothic One",sans-serif;font-weight:400;color:var(--y)}
-.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.fb{display:flex;flex-direction:column;gap:6px;padding:14px 16px 16px}
-.fb strong{font-size:16px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.fb .new{align-self:flex-start}
-@media(min-width:760px){.fc.big{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.fc.big .th{border-bottom:0;border-right:3px solid var(--ink)}.fc.big .fb{justify-content:center;padding:clamp(20px,3vw,36px);background:#111014;color:#fffdf7}.fc.big strong{font:clamp(24px,2.6vw,34px)/1.15 "Dela Gothic One",sans-serif;-webkit-line-clamp:4}.fc.big .note{color:#cfc9bb}}
+.pm{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:16px;visibility:hidden;opacity:0;transition:opacity .3s,visibility .3s}
+.pm.on{visibility:visible;opacity:1}
+.pmb{position:absolute;inset:0;background:rgba(5,4,8,.92)}
+.pmw{position:relative;width:min(100%,980px);transform:scale(.94) translateY(20px);transition:transform .4s cubic-bezier(.2,1.2,.4,1)}
+.pm.on .pmw{transform:none}
+.pm.s .pmw{width:min(100%,calc((100vh - 150px) * 9 / 16),420px)}
+.pmt{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.pmt strong{font-size:15px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pmx{flex:none;width:46px;height:46px;border:1px solid rgba(54,226,255,.5);background:rgba(54,226,255,.08);font-size:20px;cursor:pointer}
+.pmf{position:relative;aspect-ratio:16/9;background:#000;box-shadow:0 0 0 1px rgba(54,226,255,.4),0 0 40px rgba(255,43,70,.25)}
+.pm.s .pmf{aspect-ratio:9/16}
+.pmf iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pmo{display:inline-block;margin-top:14px;font-weight:700;color:var(--mute)}
 </style>
-<section class="band" id="latest">
-  <div class="in lt" id="st">
-    <a class="vc" href="https://www.youtube.com/@itsotakus/shorts" target="_blank" rel="noopener" aria-label="Latest Short: Solo Leveling Fans: Watch These 3. Watch on YouTube">
-      <span class="new">Latest Short</span>
-      <span class="fx" aria-hidden="true">ズバッ</span>
-      <h3>Solo Leveling Fans: Watch These 3</h3>
-    </a>
-    <div class="lr">
-      <h2>Naya Short aa gaya</h2>
-      <p>Solo Leveling fans, yeh 3 dekhna mat bhoolna. Aur jo miss ho gaya, woh sab neeche ek tap mein.</p>
-      <div class="lks">
-        <a class="lk" href="https://www.youtube.com/@itsotakus/shorts" target="_blank" rel="noopener">Saare Shorts<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a>
-        <a class="lk" href="https://www.youtube.com/@itsotakus/videos" target="_blank" rel="noopener">Saari videos<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a>
-      </div>
-      <p class="note">Har naya upload in pages par sabse upar dikhta hai.</p>
-    </div>
+<div class="pm" id="pm" role="dialog" aria-modal="true" aria-label="Video player">
+  <div class="pmb" id="pmb"></div>
+  <div class="pmw">
+    <div class="pmt"><strong id="pmtt"></strong><button class="pmx" id="pmx" type="button" aria-label="Close player">✕</button></div>
+    <div class="pmf" id="pmf"></div>
+    <a class="pmo" id="pmo" href="https://www.youtube.com/@itsotakus" target="_blank" rel="noopener">YouTube par kholo</a>
   </div>
-  <div class="in" id="fw" hidden>
-    <div class="fh">
-      <div>
-        <h2>Latest uploads</h2>
-        <p>Seedha YouTube se, har visit par fresh.</p>
-      </div>
-      <span class="live">Live</span>
+</div>
+
+<style>
+#quiz{background:var(--bg2);border-block:1px solid var(--line);overflow:hidden;isolation:isolate}
+#latest,#connect{isolation:isolate;overflow:hidden}
+#quiz::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(54,226,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(54,226,255,.06) 1px,transparent 1px);background-size:48px 48px;-webkit-mask:radial-gradient(ellipse at 70% 50%,#000,transparent 70%);mask:radial-gradient(ellipse at 70% 50%,#000,transparent 70%)}
+.qw{display:grid;gap:clamp(30px,5vw,70px);grid-template-columns:minmax(0,1fr);align-items:center}
+@media(min-width:900px){.qw{grid-template-columns:minmax(0,4fr) minmax(0,6fr)}}
+.qw .lead{margin:16px 0 0}
+.best{margin-top:18px;font:700 16px "Chakra Petch",sans-serif;letter-spacing:.06em;color:var(--cyan)}
+.qz{position:relative;min-height:420px;display:flex;flex-direction:column;padding:clamp(24px,3.2vw,42px);background:rgba(20,18,27,.85);border:1px solid rgba(54,226,255,.25)}
+.qz::before,.qz::after{content:"";position:absolute;width:26px;height:26px;border:2px solid var(--cyan);box-shadow:0 0 10px rgba(54,226,255,.5)}
+.qz::before{left:-1px;top:-1px;border-right:0;border-bottom:0}
+.qz::after{right:-1px;bottom:-1px;border-left:0;border-top:0}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:14px;font:600 14px "Chakra Petch",sans-serif;letter-spacing:.1em;color:var(--mute);text-transform:uppercase}
+.ringp{width:54px;height:54px;flex:none}
+.ringp circle{fill:none;stroke-width:4}
+.ringp .bg{stroke:rgba(255,255,255,.1)}
+.ringp .fg{stroke:var(--red);stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset .6s ease;filter:drop-shadow(0 0 4px rgba(255,43,70,.8))}
+.qq{font:700 clamp(22px,2.8vw,32px)/1.2 "Chakra Petch",sans-serif;margin:24px 0 22px;animation:qin .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes qin{from{opacity:0;transform:translateX(30px)}}
+.opts{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.opt{position:relative;min-height:58px;padding:12px 18px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-weight:700;font-size:16px;text-align:left;cursor:pointer;transition:background .25s,border-color .25s,transform .25s,box-shadow .25s;animation:qin .5s cubic-bezier(.2,.8,.2,1) both}
+.opt:nth-child(2){animation-delay:.06s}.opt:nth-child(3){animation-delay:.12s}.opt:nth-child(4){animation-delay:.18s}
+.opt:hover:not(:disabled){border-color:var(--cyan);box-shadow:0 0 18px rgba(54,226,255,.2);transform:translateX(4px)}
+.opt:disabled{cursor:default}
+.opt.ok{background:rgba(46,230,140,.15);border-color:#2ee68c;box-shadow:0 0 20px rgba(46,230,140,.3)}
+.opt.no{background:rgba(255,43,70,.15);border-color:var(--red);animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+.qact{margin-top:auto;padding-top:24px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.qmsg{font:700 16px "Chakra Petch",sans-serif;letter-spacing:.04em}
+.qres{text-align:center;margin:auto 0;animation:qin .5s}
+.qres .sc{font:clamp(76px,13vw,130px)/1 "Dela Gothic One",sans-serif;color:var(--red);text-shadow:0 0 34px rgba(255,43,70,.6)}
+.qres h3{font-size:clamp(22px,2.8vw,30px);margin:10px 0 8px}
+.qres p{margin:0;color:var(--mute)}
+.qres .qact{justify-content:center}
+</style>
+<section class="sec" id="quiz">
+  <div class="wrap qw">
+    <div class="rv wmh">
+      <span class="wm" aria-hidden="true">クイズ</span>
+      <span class="lab">EP.02 // Quiz</span>
+      <h2 class="scr" data-scr="Kitne bade otaku ho tum?">Kitne bade otaku ho tum?</h2>
+      <p class="lead">5 sawaal, 4 options. Har baar naye sawaal aate hain. Score karo aur doston ko challenge do.</p>
+      <p class="best" id="best" hidden></p>
     </div>
-    <div class="feed" id="feed"></div>
-    <div class="lks">
-      <a class="lk" href="https://www.youtube.com/@itsotakus/shorts" target="_blank" rel="noopener">Saare Shorts<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a>
-      <a class="lk" href="https://www.youtube.com/@itsotakus/videos" target="_blank" rel="noopener">Saari videos<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a>
-    </div>
+    <div class="qz rv" style="--d:.1s" id="qz" aria-live="polite"><p>Quiz load ho raha hai…</p></div>
   </div>
 </section>
 
 <style>
-#join{position:relative;overflow:hidden;isolation:isolate;background:var(--red);color:#fff;--ink:#111014;--paper:#fffdf7}
-#join::before{content:"";position:absolute;inset:-70%;z-index:-1;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.14) 0 2deg,transparent 2deg 8deg);animation:spin 90s linear infinite}
-.jn{display:grid;gap:clamp(40px,6vw,80px);grid-template-columns:minmax(0,1fr);align-items:center}
-@media(min-width:900px){.jn{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}}
-.jn p{font-size:18px;max-width:30em;margin:16px 0 28px}
-.jn .note{color:#ffe1e4;margin:16px 0 0}
-.jcw{position:relative;max-width:440px;width:100%;margin-inline:auto}
-.jcw::before{content:"";position:absolute;inset:-18%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,212,0,.85),rgba(255,212,0,0));animation:aura 2.6s ease-in-out infinite}
-@keyframes aura{50%{transform:scale(1.15);opacity:.55}}
-.mcard{position:relative;overflow:hidden;aspect-ratio:1.6;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(16px,3vw,26px);background:#fffdf7;color:#111014;border:4px solid #111014;box-shadow:10px 10px 0 #111014;transform:rotate(-3deg);text-decoration:none;transition:transform .2s}
-.mcard:hover{transform:rotate(0deg) scale(1.03)}
-.mcard::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,212,0,.55) 48%,rgba(255,255,255,.9) 52%,transparent 65%);transform:translateX(-120%);animation:shine 3.4s ease-in-out infinite}
-@keyframes shine{0%,45%{transform:translateX(-120%)}75%,100%{transform:translateX(120%)}}
-.mtop{display:flex;justify-content:space-between;align-items:center;font:clamp(14px,2vw,17px)/1 "Dela Gothic One",sans-serif}
-.mtop b{font-weight:400;color:var(--red);font-size:1.6em;line-height:1;display:inline-block;animation:spin 6s linear infinite}
-.mbig{font:clamp(34px,6vw,54px)/1 "Dela Gothic One",sans-serif;color:var(--red)}
-.mline{display:flex;align-items:end;gap:10px;font-weight:900}
-.mline span{flex:1;border-bottom:2px dashed #111014;height:1.2em}
+.cn{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-top:40px}
+.cc{position:relative;display:flex;flex-direction:column;gap:14px;min-height:230px;padding:28px;border:1px solid var(--line);background:var(--card);text-decoration:none;overflow:hidden;isolation:isolate;transition:border-color .3s,transform .3s,box-shadow .3s}
+.cc::before{content:"";position:absolute;inset:auto -30% -60% auto;width:70%;aspect-ratio:1;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(54,226,255,.22),transparent);transition:transform .5s}
+.cc:hover{border-color:rgba(54,226,255,.6);transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.4),0 0 30px rgba(54,226,255,.12)}
+.cc:hover::before{transform:scale(1.4)}
+.cc svg{width:42px;height:42px;fill:none;stroke:var(--cyan);stroke-width:1.6;filter:drop-shadow(0 0 6px rgba(54,226,255,.6))}
+.cc strong{font:clamp(21px,2.3vw,27px)/1.1 "Dela Gothic One",sans-serif;overflow-wrap:anywhere}
+.cc p{margin:0;color:var(--mute)}
+.cc .go{margin-top:auto;font:700 15px "Chakra Petch",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan)}
+.cc.j{border-color:rgba(255,43,70,.5);background:linear-gradient(150deg,#3a0712,var(--card) 70%)}
+.cc.j::before{background:radial-gradient(closest-side,rgba(255,43,70,.35),transparent)}
+.cc.j svg{stroke:var(--red);filter:drop-shadow(0 0 6px rgba(255,43,70,.7))}
+.cc.j .go{color:var(--red)}
+.cc.j:hover{border-color:var(--red);box-shadow:0 18px 40px rgba(0,0,0,.4),0 0 34px rgba(255,43,70,.25)}
 </style>
-<section class="band" id="join">
-  <div class="in jn">
-    <div>
-      <h2>Otaku family ke member bano</h2>
-      <p>Channel ko aur close se follow karna hai? Join karo aur Otaku's corner family ka official hissa bano.</p>
-      <a class="btn" href="https://www.youtube.com/@itsotakus/join" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7.1L12 17.3 5.8 21l1.6-7.1L2 9.2l7.1-.6z"/></svg>Join on YouTube</a>
-      <p class="note">Join page YouTube par khulega.</p>
+<section class="sec" id="connect">
+  <div class="wrap">
+    <div class="rv wmh">
+      <span class="wm" aria-hidden="true">フォロー</span>
+      <span class="lab">EP.03 // Connect</span>
+      <h2 class="scr" data-scr="Saath judo">Saath judo</h2>
+      <p class="lead" style="margin-top:14px">Instagram par behind the scenes aur naye edits, YouTube par membership.</p>
     </div>
-    <div class="jcw">
-      <a class="mcard" href="https://www.youtube.com/@itsotakus/join" target="_blank" rel="noopener" aria-label="Otaku family member card. Join on YouTube">
-        <div class="mtop"><span>「OTAKU'S CORNER」</span><b aria-hidden="true">★</b></div>
-        <div class="mbig">メンバー証</div>
-        <div class="mline">Member<span></span></div>
+    <div class="cn">
+      <a class="cc rv" href="https://www.instagram.com/itsotakus/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".8" fill="#36e2ff"/></svg>
+        <strong>@itsotakus</strong>
+        <p>Instagram par follow karo.</p>
+        <span class="go">Follow karo</span>
+      </a>
+      <a class="cc rv" style="--d:.1s" href="https://www.instagram.com/itssagans_07/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".8" fill="#36e2ff"/></svg>
+        <strong>@itssagans_07</strong>
+        <p>Instagram par follow karo.</p>
+        <span class="go">Follow karo</span>
+      </a>
+      <a class="cc j rv" style="--d:.2s" href="https://www.youtube.com/@itsotakus/join" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.7 6 6.5.6-4.9 4.3 1.5 6.4L12 16.8l-5.8 3.3 1.5-6.4-4.9-4.3 6.5-.6z"/></svg>
+        <strong>Member bano</strong>
+        <p>Otaku's corner family ka official hissa bano. Join page YouTube par khulega.</p>
+        <span class="go">Join on YouTube</span>
       </a>
     </div>
   </div>
 </section>
 
 <style>
-footer{background:#111014;color:#fffdf7;padding:36px max(5vw,16px)}
-footer .in{display:flex;flex-wrap:wrap;gap:12px 48px;justify-content:space-between;align-items:center}
+footer{border-top:1px solid var(--line);padding:34px 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:space-between;align-items:center}
 .fl{display:flex;flex-wrap:wrap;gap:0 22px}
-.fl a{display:flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none}
-.fl a:hover{color:var(--y)}
-footer small{flex-basis:100%;font-size:13px;opacity:.75}
+.fl a{display:flex;align-items:center;min-height:44px;font:600 15px "Chakra Petch",sans-serif;letter-spacing:.06em;text-decoration:none;color:#d9d2e2}
+.fl a:hover{color:var(--cyan)}
+footer small{flex-basis:100%;font-size:13px;color:var(--mute)}
+.nxt{flex-basis:100%;font:clamp(18px,2.2vw,24px)/1.2 "Dela Gothic One",sans-serif;color:var(--ink);text-shadow:3px 3px 0 #7a0012;transform:skewX(-6deg);transform-origin:0 100%}
+.nxt span{color:var(--cyan);text-shadow:0 0 14px rgba(54,226,255,.6)}
 </style>
 <footer>
-  <div class="in">
-    <a class="logo" href="#top"><i>「</i>OTAKU'S CORNER<i>」</i></a>
+  <div class="wrap">
+    <a class="logo" href="#top"><i></i>OTAKU'S CORNER</a>
     <div class="fl">
       <a href="https://www.youtube.com/@itsotakus" target="_blank" rel="noopener">YouTube</a>
-      <a href="https://www.youtube.com/@itsotakus/shorts" target="_blank" rel="noopener">Shorts</a>
-      <a href="https://www.youtube.com/@itsotakus/videos" target="_blank" rel="noopener">Videos</a>
-      <a href="#join">Join</a>
+      <a href="https://www.instagram.com/itsotakus/" target="_blank" rel="noopener">@itsotakus</a>
+      <a href="https://www.instagram.com/itssagans_07/" target="_blank" rel="noopener">@itssagans_07</a>
     </div>
-    <small>© 2026 Otaku's corner [オタクのコーナー]. Anime, Hindi mein.</small>
+    <p class="nxt">Next episode: <span>jald aa raha hai…</span></p>
+    <small>© <span id="yr">2026</span> Otaku's corner <span class="jp">[オタクのコーナー]</span>. Anime, Hindi mein.</small>
   </div>
 </footer>
 
 <script>
 {
-  const API_KEY = window.OC_KEY || "";
-  const HANDLE = "@itsotakus";
-
+  const $ = id => document.getElementById(id);
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const KEY = String(window.OC_KEY || "").trim();
+  const HANDLE = "@itsotakus";
+  const SITE = "https://otakuscorner.github.io/";
+  const esc = v => String(v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+  const GLYPHS = "アイウエオカキクケコサシスセソタチツテト01#<>/*+";
+  // Text "decoding" effect; restores the original HTML at the end
+  const scramble = (el, ms = 900) => {
+    if (calm || !el) return;
+    const html = el.innerHTML, text = el.textContent, t0 = performance.now();
+    const step = now => {
+      const p = Math.min(1, (now - t0) / ms), keep = Math.floor(text.length * p);
+      let out = "";
+      for (let i = 0; i < text.length; i++) out += i < keep || text[i] === " " ? text[i] : GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+      el.textContent = out;
+      if (p < 1) requestAnimationFrame(step); else el.innerHTML = html;
+    };
+    requestAnimationFrame(step);
+  };
 
-  // Intro: tap or Escape to skip
-  const intro = document.getElementById("intro");
-  if (intro) {
-    const go = () => { intro.classList.add("go"); setTimeout(() => intro.remove(), 450); };
-    intro.addEventListener("click", go);
-    addEventListener("keydown", e => { if (e.key === "Escape") go(); });
-    setTimeout(() => intro.remove(), 3000);
-  }
+  try { $("yr").textContent = new Date().getFullYear(); } catch (e) {}
 
-  // Rain: lines repeat every 130 units so the loop is seamless
-  let seed = 7;
-  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const base = Array.from({ length: 26 }, () => [rnd() * 640, rnd() * 130]);
-  let lines = "";
-  for (let k = -1; k < 5; k++) for (const [x, y] of base) {
-    const yy = y + k * 130;
-    lines += `<line x1="${x.toFixed(1)}" y1="${yy.toFixed(1)}" x2="${(x - 5).toFixed(1)}" y2="${(yy + 16).toFixed(1)}"/>`;
-  }
-  document.getElementById("rain").innerHTML = lines;
-
-  // Ticker: duplicate the strip so it loops without a gap
-  const trk = document.getElementById("trk");
-  trk.innerHTML = trk.innerHTML.repeat(4);
-
-  // Subscriber count-up when it scrolls into view
-  const subs = document.getElementById("subs");
-  if (!calm && "IntersectionObserver" in window) {
-    const countObs = new IntersectionObserver(es => {
-      if (!es[0].isIntersecting) return;
-      countObs.disconnect();
-      const t0 = performance.now();
-      const tick = now => {
-        const p = Math.min(1, (now - t0) / 1500);
-        subs.textContent = Math.round(+subs.dataset.n * (1 - (1 - p) ** 3)).toLocaleString("en-IN");
-        if (p < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    }, { threshold: 0.4 });
-    countObs.observe(subs);
-  }
-
-  // Manga sound-effect pop on tap
+  // Manga sound-effect pops when tapping buttons and cards
   const SFX = ["ドン!", "バン!", "ズバッ", "キラン", "ゴゴゴ", "シュッ"];
-  const ART = ["ズバッ", "ドン", "キラン", "ゴゴゴ", "シュッ", "バーン", "ドドド"];
-  if (!calm) addEventListener("pointerdown", e => {
-    if (!e.target.closest(".btn,.vc,.lk,.fc,.mcard,.links a")) return;
+  const popAt = (x, y, t) => {
+    if (calm) return;
     const p = document.createElement("span");
     p.className = "pop";
-    p.textContent = SFX[Math.floor(Math.random() * SFX.length)];
-    p.style.left = e.clientX + "px";
-    p.style.top = e.clientY + "px";
+    p.textContent = t || SFX[Math.floor(Math.random() * SFX.length)];
+    p.style.left = x + "px"; p.style.top = y + "px";
     p.style.setProperty("--r", (Math.random() * 30 - 15).toFixed(0) + "deg");
     document.body.appendChild(p);
-    setTimeout(() => p.remove(), 700);
+    setTimeout(() => p.remove(), 650);
+  };
+  addEventListener("pointerdown", e => {
+    if (e.target.closest(".btn,.card,.feat,.opt,.tab,.cc,.neon")) popAt(e.clientX, e.clientY);
   });
 
-  // Live data from YouTube (works once API_KEY is filled in and the site is online)
-  const esc = v => String(v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-  const clean = t => t.replace(/(\s+#[^\s#]+)+\s*$/, "").trim() || t;
-  const ago = iso => {
-    const d = Math.floor((Date.now() - new Date(iso)) / 864e5);
-    if (!(d >= 0)) return "";
-    if (d < 1) return "Aaj";
-    if (d < 2) return "Kal";
-    if (d < 7) return d + " din pehle";
-    if (d < 30) { const w = Math.floor(d / 7); return w === 1 ? "1 hafta pehle" : w + " hafte pehle"; }
-    if (d < 365) { const m = Math.floor(d / 30); return m === 1 ? "1 mahina pehle" : m + " mahine pehle"; }
-    return Math.floor(d / 365) + " saal pehle";
-  };
-  const yt = async (path, params) => {
-    const u = new URL("https://www.googleapis.com/youtube/v3/" + path);
-    for (const [k, v] of Object.entries({ ...params, key: API_KEY })) u.searchParams.set(k, v);
-    const r = await fetch(u);
-    if (!r.ok) throw new Error("YouTube API " + r.status);
-    return r.json();
-  };
-  const load = async () => {
-    try {
-      const c = JSON.parse(localStorage.getItem("oc-yt") || "null");
-      if (c && Date.now() - c.t < 30 * 60e3) return c.d;
-    } catch (e) {}
-    const ch = await yt("channels", { part: "statistics,contentDetails", forHandle: HANDLE });
-    const c = ch.items && ch.items[0];
-    if (!c) throw new Error("Channel not found");
-    const pl = await yt("playlistItems", { part: "snippet,contentDetails", playlistId: c.contentDetails.relatedPlaylists.uploads, maxResults: "10" });
-    const d = {
-      subs: c.statistics.hiddenSubscriberCount ? null : +c.statistics.subscriberCount,
-      vids: (pl.items || [])
-        .filter(i => i.contentDetails && i.contentDetails.videoId && !/^(Private|Deleted) video$/.test(i.snippet.title))
-        .slice(0, 7)
-        .map(i => {
-          const th = i.snippet.thumbnails || {};
-          return { id: i.contentDetails.videoId, title: i.snippet.title, at: i.contentDetails.videoPublishedAt || i.snippet.publishedAt, img: (th.high || th.medium || th.default || {}).url || "" };
-        })
+  // Boot screen
+  let bootDelay = 0;
+  try {
+    const boot = $("boot");
+    if (boot && !calm) {
+      bootDelay = 2300;
+      const bt = $("bt"), t0 = performance.now();
+      const go = () => { boot.classList.add("go"); setTimeout(() => boot.remove(), 360); };
+      boot.addEventListener("click", go);
+      addEventListener("keydown", e => { if (e.key === "Escape") go(); }, { once: true });
+      const step = now => {
+        if (!boot.isConnected) return;
+        const p = Math.min(1, Math.max(0, (now - t0 - 200) / 1900));
+        bt.textContent = p < 1 ? `INITIALIZING SYSTEM… ${Math.round(p * 100)}%` : "ACCESS GRANTED";
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+      setTimeout(() => boot.remove(), 3000);
+    }
+  } catch (e) { console.warn(e); }
+
+  // Nav, progress bar, cursor glow
+  try {
+    const nav = $("nav"), prog = $("prog"), spot = $("spot");
+    const navObs = new IntersectionObserver(es => nav.classList.toggle("solid", !es[0].isIntersecting), { rootMargin: "-80px 0px 0px 0px" });
+    navObs.observe($("top"));
+    let ticking = false;
+    const upd = () => {
+      ticking = false;
+      const max = document.documentElement.scrollHeight - innerHeight;
+      prog.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
     };
-    try { localStorage.setItem("oc-yt", JSON.stringify({ t: Date.now(), d })); } catch (e) {}
-    return d;
-  };
-  if (API_KEY && API_KEY !== "PASTE_YOUR_KEY_HERE") {
-    load().then(d => {
-      if (d.subs) {
-        subs.dataset.n = d.subs;
-        subs.textContent = d.subs.toLocaleString("en-IN");
-        document.getElementById("plus").textContent = "+";
+    addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true });
+    upd();
+    if (fine && !calm) {
+      let mx = innerWidth / 2, my = innerHeight / 3, sx = mx, sy = my, on = false;
+      addEventListener("pointermove", e => { mx = e.clientX; my = e.clientY; if (!on) { on = true; requestAnimationFrame(follow); } }, { passive: true });
+      const follow = () => {
+        sx += (mx - sx) * 0.18; sy += (my - sy) * 0.18;
+        spot.style.transform = `translate3d(${sx.toFixed(1)}px,${sy.toFixed(1)}px,0)`;
+        if (Math.abs(mx - sx) + Math.abs(my - sy) > 0.5) requestAnimationFrame(follow); else on = false;
+      };
+    }
+  } catch (e) { console.warn(e); }
+
+  // Scroll reveals (+ heading decode)
+  try {
+    const els = document.querySelectorAll(".rv");
+    if ("IntersectionObserver" in window && !calm) {
+      const revObs = new IntersectionObserver(es => {
+        for (const en of es) {
+          if (!en.isIntersecting) continue;
+          en.target.classList.add("in");
+          revObs.unobserve(en.target);
+          en.target.querySelectorAll(".scr").forEach(h => scramble(h, 800));
+        }
+      }, { threshold: 0.15 });
+      els.forEach(el => revObs.observe(el));
+    } else els.forEach(el => el.classList.add("in"));
+  } catch (e) { document.querySelectorAll(".rv").forEach(el => el.classList.add("in")); }
+
+  // Ticker loop
+  try { const trk = $("trk"); trk.innerHTML = trk.innerHTML.repeat(4); } catch (e) {}
+
+  // Hero: moon targeting rings, parallax, particle network, fireworks
+  try {
+    const hero = $("top"), skyw = $("skyw"), sky = $("sky"), hud = $("hud"), cv = $("fx"), ctx = cv.getContext("2d");
+    const ny = document.documentElement.classList.contains("ny");
+    let W = 1, H = 1;
+    const placeHud = () => {
+      const bw = skyw.clientWidth, bh = skyw.clientHeight, iw = 1672, ih = 941;
+      const s = Math.max(bw / iw, bh / ih), dw = iw * s, dh = ih * s;
+      const ox = (bw - dw) * 0.62, oy = (bh - dh) * 0.40;
+      hud.style.setProperty("--mx", (ox + 0.577 * dw).toFixed(1) + "px");
+      hud.style.setProperty("--my", (oy + 0.409 * dh).toFixed(1) + "px");
+      hud.style.setProperty("--md", (0.361 * dh * 2 * 1.3).toFixed(1) + "px");
+    };
+    const size = () => {
+      const dpr = Math.min(1.5, devicePixelRatio || 1);
+      W = hero.clientWidth; H = hero.clientHeight;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      placeHud();
+    };
+    const heroSizeObs = new ResizeObserver(size);
+    heroSizeObs.observe(hero);
+    size();
+    if (!sky) hud.remove();
+
+    const N = innerWidth < 700 ? 30 : innerWidth < 1300 ? 44 : 56, D = innerWidth < 700 ? 110 : 140;
+    const buckets = [[], [], [], []];
+    const PCOL = ["#ff9fb6", "#ffc4d2", "#ff6f91", "#ffe1e8"];
+    const petal = top0 => ({ x: Math.random() * W, y: top0 ? -16 : Math.random() * H, s: 4 + Math.random() * 5, vy: 28 + Math.random() * 38, vx: -14 + Math.random() * 28, r: Math.random() * 6.3, vr: -2 + Math.random() * 4, ph: Math.random() * 6.3, c: PCOL[Math.floor(Math.random() * PCOL.length)] });
+    const petals = Array.from({ length: innerWidth < 700 ? 16 : 26 }, () => petal(false));
+    const nodes = Array.from({ length: N }, () => ({ x: Math.random() * W, y: Math.random() * H * 0.72, vx: (Math.random() - 0.5) * 18, vy: (Math.random() - 0.5) * 18 }));
+    let px = -999, py = -999;
+    hero.addEventListener("pointermove", e => { const r = hero.getBoundingClientRect(); px = e.clientX - r.left; py = e.clientY - r.top; }, { passive: true });
+    hero.addEventListener("pointerleave", () => { px = py = -999; });
+    const COLORS = ["#ff2b46", "#ff5c8a", "#36e2ff", "#fff4e6", "#ffd27a"];
+    const parts = [];
+    const burst = big => {
+      const x = W * (0.15 + Math.random() * 0.7), y = H * (0.08 + Math.random() * 0.36);
+      const c = COLORS[Math.floor(Math.random() * COLORS.length)];
+      const n = big ? 80 : 54, sp0 = big ? 170 : 125;
+      for (let i = 0; i < n; i++) {
+        const a = (i / n) * Math.PI * 2, sp = sp0 * (0.55 + Math.random() * 0.45);
+        parts.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, d: 1.1 + Math.random() * 0.7, c });
       }
-      if (d.vids.length) {
-        const feed = document.getElementById("feed");
-        feed.innerHTML = d.vids.map((v, i) =>
-          `<a class="fc${i === 0 ? " big" : ""}" href="https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}" target="_blank" rel="noopener">` +
-          `<span class="th"><b aria-hidden="true">${ART[i % ART.length]}</b>${v.img ? `<img src="${esc(v.img)}" alt="" loading="lazy">` : ""}</span>` +
-          `<span class="fb">${i === 0 ? '<span class="new">Naya</span>' : ""}<strong>${esc(clean(v.title))}</strong><span class="note">${esc(ago(v.at))}</span></span></a>`
-        ).join("");
-        feed.querySelectorAll("img").forEach(im => im.addEventListener("error", () => im.remove()));
-        document.getElementById("st").hidden = true;
-        document.getElementById("fw").hidden = false;
+    };
+    window.ocBurst = burst;
+    let vis = true, raf = 0, last = 0, gap = 0.6;
+    const frame = now => {
+      raf = 0;
+      if (!vis || document.hidden) return;
+      const dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
+      skyw.style.transform = `translate3d(0,${(scrollY * 0.22).toFixed(1)}px,0)`;
+      ctx.clearRect(0, 0, W, H);
+      // particle network
+      for (const n of nodes) {
+        n.x += n.vx * dt; n.y += n.vy * dt;
+        if (n.x < 0 || n.x > W) n.vx *= -1;
+        if (n.y < 0 || n.y > H * 0.75) n.vy *= -1;
+        if (px > -999) { const dx = px - n.x, dy = py - n.y, d2 = dx * dx + dy * dy; if (d2 < 32000) { n.x += dx * 0.012; n.y += dy * 0.012; } }
+      }
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = "#36e2ff";
+      for (let k = 0; k < 4; k++) buckets[k].length = 0;
+      const pl = [];
+      for (let i = 0; i < N; i++) {
+        const a = nodes[i];
+        for (let j = i + 1; j < N; j++) {
+          const b = nodes[j], d = Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
+          if (d < D) buckets[Math.min(3, Math.floor((d / D) * 4))].push(a.x, a.y, b.x, b.y);
+        }
+        if (px > -999 && Math.abs(a.x - px) + Math.abs(a.y - py) < D * 1.3) pl.push(a.x, a.y);
+      }
+      for (let k = 0; k < 4; k++) {
+        const L = buckets[k]; if (!L.length) continue;
+        ctx.globalAlpha = 0.34 - k * 0.08;
+        ctx.beginPath();
+        for (let m = 0; m < L.length; m += 4) { ctx.moveTo(L[m], L[m + 1]); ctx.lineTo(L[m + 2], L[m + 3]); }
+        ctx.stroke();
+      }
+      if (pl.length) {
+        ctx.globalAlpha = 0.6; ctx.strokeStyle = "#ff2b46"; ctx.beginPath();
+        for (let m = 0; m < pl.length; m += 2) { ctx.moveTo(pl[m], pl[m + 1]); ctx.lineTo(px, py); }
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 0.9;
+      ctx.fillStyle = "#36e2ff";
+      for (let i = 0; i < N; i++) if (i % 3) ctx.fillRect(nodes[i].x - 1.5, nodes[i].y - 1.5, 3, 3);
+      ctx.fillStyle = "#ff2b46";
+      for (let i = 0; i < N; i += 3) ctx.fillRect(nodes[i].x - 1.5, nodes[i].y - 1.5, 3, 3);
+      // sakura petals
+      const ts = now / 1000;
+      for (let i = 0; i < petals.length; i++) {
+        const q = petals[i];
+        q.y += q.vy * dt; q.x += (q.vx + Math.sin(ts * 1.3 + q.ph) * 22) * dt; q.r += q.vr * dt;
+        if (q.y > H + 20 || q.x < -30 || q.x > W + 30) { petals[i] = petal(true); continue; }
+        ctx.save(); ctx.globalAlpha = 0.85; ctx.translate(q.x, q.y); ctx.rotate(q.r);
+        ctx.scale(Math.cos(ts * 3 + q.ph) * 0.45 + 0.7, 1);
+        ctx.fillStyle = q.c; ctx.beginPath(); ctx.ellipse(0, 0, q.s, q.s * 0.6, 0, 0, 6.283); ctx.fill(); ctx.restore();
+      }
+      // fireworks
+      if (ny) {
+        gap -= dt;
+        if (gap <= 0 && parts.length < 320) { burst(false); gap = 0.8 + Math.random() * 1; }
+      }
+      if (parts.length) {
+        for (let i = parts.length - 1; i >= 0; i--) {
+          const p = parts[i];
+          p.vx *= 0.985; p.vy = p.vy * 0.985 + 70 * dt;
+          p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt / p.d;
+          if (p.life <= 0) { parts.splice(i, 1); continue; }
+          ctx.globalAlpha = p.life * p.life;
+          ctx.fillStyle = p.c;
+          ctx.fillRect(p.x - 1.6, p.y - 1.6, 3.2, 3.2);
+        }
+      }
+      ctx.globalAlpha = 1;
+      raf = requestAnimationFrame(frame);
+    };
+    const go = () => { if (!calm && !raf && vis && !document.hidden) { last = 0; raf = requestAnimationFrame(frame); } };
+    const heroObs = new IntersectionObserver(es => { vis = es[0].isIntersecting; go(); });
+    heroObs.observe(hero);
+    document.addEventListener("visibilitychange", go);
+    go();
+    setTimeout(() => scramble($("h1"), 1000), bootDelay);
+  } catch (e) { console.warn(e); }
+
+  // Countdown to midnight, then the greeting
+  try {
+    const cd = $("cd");
+    if (!cd.hidden) {
+      const midnight = new Date(2027, 0, 1);
+      const pad = n => String(n).padStart(2, "0");
+      const set = (id, v) => { const el = $(id); if (el.textContent !== v) { el.textContent = v; el.classList.remove("t"); void el.offsetWidth; el.classList.add("t"); } };
+      const tick = () => {
+        const left = midnight - Date.now();
+        if (left <= 0) {
+          clearInterval(timer);
+          cd.hidden = true;
+          const h = $("h1");
+          $("kick").textContent = "Naya Saal Mubarak";
+          h.innerHTML = 'Happy New Year <span class="y">2027</span>';
+          h.setAttribute("data-text", "Happy New Year 2027");
+          $("lead").innerHTML = 'Pura saal saath dene ke liye <span class="hl">shukriya</span>. 2027 mein aur zyada <span class="hl2">anime, edits aur masti</span>.';
+          scramble(h, 1000);
+          if (window.ocBurst) for (let i = 0; i < 8; i++) setTimeout(() => window.ocBurst(true), i * 240);
+          return;
+        }
+        const s = Math.floor(left / 1000);
+        set("cdh", pad(Math.floor(s / 3600)));
+        set("cdm", pad(Math.floor(s / 60) % 60));
+        set("cds", pad(s % 60));
+      };
+      const timer = setInterval(tick, 1000);
+      tick();
+    }
+  } catch (e) { console.warn(e); }
+
+  // Video player
+  const player = (() => {
+    const pm = $("pm"), pmf = $("pmf"), pmo = $("pmo"), pmtt = $("pmtt");
+    let lastFocus = null;
+    pm.setAttribute("aria-hidden", "true");
+    const close = () => {
+      if (!pm.classList.contains("on")) return;
+      pm.classList.remove("on");
+      pm.setAttribute("aria-hidden", "true");
+      pmf.replaceChildren();
+      document.documentElement.style.overflow = "";
+      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    };
+    const open = (id, title, short) => {
+      lastFocus = document.activeElement;
+      pm.classList.toggle("s", !!short);
+      pmtt.textContent = title;
+      pmo.href = short ? `https://www.youtube.com/shorts/${encodeURIComponent(id)}` : `https://www.youtube.com/watch?v=${encodeURIComponent(id)}`;
+      const f = document.createElement("iframe");
+      f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&playsinline=1&rel=0`;
+      f.title = title;
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      f.allowFullscreen = true;
+      pmf.replaceChildren(f);
+      pm.classList.add("on");
+      pm.removeAttribute("aria-hidden");
+      document.documentElement.style.overflow = "hidden";
+      $("pmx").focus({ preventScroll: true });
+    };
+    $("pmx").addEventListener("click", close);
+    $("pmb").addEventListener("click", close);
+    addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+    return { open };
+  })();
+
+  // 3D tilt + glare on video cards (mouse only)
+  try {
+    if (fine && !calm) {
+      const g = $("grid");
+      g.addEventListener("pointermove", e => {
+        const c = e.target.closest(".card"); if (!c) return;
+        const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        c.style.setProperty("--ry", ((x - 0.5) * 12).toFixed(2) + "deg");
+        c.style.setProperty("--rx", ((0.5 - y) * 10).toFixed(2) + "deg");
+        c.style.setProperty("--gx", (x * 100).toFixed(1) + "%");
+        c.style.setProperty("--gy", (y * 100).toFixed(1) + "%");
+      });
+      g.addEventListener("pointerout", e => {
+        const c = e.target.closest(".card"); if (!c || c.contains(e.relatedTarget)) return;
+        c.style.setProperty("--ry", "0deg"); c.style.setProperty("--rx", "0deg");
+      });
+    }
+  } catch (e) { console.warn(e); }
+
+  // Anime quiz
+  try {
+    const Q = [
+      ["Solo Leveling ke main hero ka naam kya hai?", ["Sung Jinwoo", "Yoo Jinho", "Go Gunhee", "Thomas Andre"], 0],
+      ["Naruto ke andar kaunsa Tailed Beast sealed hai?", ["Kurama (Nine-Tails)", "Shukaku", "Gyuki", "Matatabi"], 0],
+      ["Luffy ne kaunsa Devil Fruit khaya tha?", ["Gomu Gomu no Mi", "Mera Mera no Mi", "Gura Gura no Mi", "Hie Hie no Mi"], 0],
+      ["Gojo Satoru ki Domain Expansion ka naam kya hai?", ["Unlimited Void", "Malevolent Shrine", "Chimera Shadow Garden", "Self-Embodiment of Perfection"], 0],
+      ["Demon Slayer mein Tanjiro ki behen ka naam kya hai?", ["Nezuko", "Kanao", "Shinobu", "Mitsuri"], 0],
+      ["Attack on Titan mein Colossal Titan pehle kiske paas tha?", ["Bertholdt Hoover", "Reiner Braun", "Annie Leonhart", "Zeke Yeager"], 0],
+      ["Goku ka Saiyan naam kya hai?", ["Kakarot", "Raditz", "Bardock", "Nappa"], 0],
+      ["Jinwoo ka red armour wala loyal knight shadow kaun hai?", ["Igris", "Beru", "Tank", "Iron"], 0],
+      ["Death Note mein L ka poora naam kya hai?", ["L Lawliet", "Nate River", "Mihael Keehl", "Light Yagami"], 0],
+      ["Zoro ek saath kitni talwaarein chalata hai?", ["3", "2", "4", "1"], 0],
+      ["Naruto ka Uchiha rival aur best friend kaun hai?", ["Sasuke", "Itachi", "Madara", "Obito"], 0],
+      ["Itadori Yuji ke andar kaun rehta hai?", ["Ryomen Sukuna", "Mahito", "Jogo", "Geto"], 0]
+    ];
+    const RANKS = ["Abhi anime shuru karo!", "Filler episode watcher", "Training arc chalu hai", "Jonin level, achha hai!", "S-Rank Hunter!", "Hokage level otaku!"];
+    const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const qz = $("qz"), bestEl = $("best");
+    const best = () => +store.get("oc-quiz-best") || 0;
+    const showBest = () => { const b = best(); bestEl.hidden = !b; bestEl.textContent = `Best score: ${b}/5`; };
+    const C = 2 * Math.PI * 23;
+    let round = [], qi = 0, score = 0, opts = [], done = false;
+    const render = () => {
+      const q = round[qi];
+      opts = shuffle(q[1].map((t, i) => ({ t, ok: i === q[2] })));
+      done = false;
+      qz.innerHTML =
+        `<div class="qtop"><span>Sawaal ${qi + 1} / 5</span><svg class="ringp" viewBox="0 0 54 54" aria-hidden="true"><circle class="bg" cx="27" cy="27" r="23"/><circle class="fg" id="rg" cx="27" cy="27" r="23" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - qi / 5)).toFixed(1)}"/></svg></div>` +
+        `<div class="qq">${esc(q[0])}</div>` +
+        `<div class="opts">${opts.map((o, i) => `<button class="opt" type="button" data-o="${i}">${esc(o.t)}</button>`).join("")}</div>` +
+        `<div class="qact"><button class="btn p" id="qn" type="button" hidden>${qi < 4 ? "Agla sawaal" : "Result dekho"}</button><span class="qmsg" id="qmsg"></span></div>`;
+      requestAnimationFrame(() => { const rg = $("rg"); if (rg) rg.style.strokeDashoffset = (C * (1 - (qi + 0.5) / 5)).toFixed(1); });
+    };
+    const result = () => {
+      const prev = best();
+      if (score > prev) store.set("oc-quiz-best", String(score));
+      showBest();
+      qz.innerHTML =
+        `<div class="qres"><div class="sc">${score}/5</div><h3>${esc(RANKS[score])}</h3>` +
+        `<p>${score > prev ? "Naya best score!" : `Best score: ${Math.max(prev, score)}/5`}</p>` +
+        `<div class="qact"><button class="btn p" id="qa" type="button">Phir se khelo</button><button class="btn" id="qs" type="button">Score share karo</button></div>` +
+        `<p class="note" id="qsm"></p></div>`;
+      if (score >= 4) { const r = qz.getBoundingClientRect(); for (let i = 0; i < 4; i++) setTimeout(() => popAt(r.left + r.width * (0.2 + Math.random() * 0.6), r.top + r.height * (0.25 + Math.random() * 0.4), ["キラン", "ドン!", "バン!", "ズバッ"][i]), i * 170); }
+    };
+    const startRound = () => { round = shuffle(Q.slice()).slice(0, 5); qi = 0; score = 0; render(); };
+    qz.addEventListener("click", async e => {
+      const o = e.target.closest(".opt");
+      if (o && !done) {
+        done = true;
+        const pick = opts[+o.dataset.o];
+        qz.querySelectorAll(".opt").forEach((b, i) => { b.disabled = true; if (opts[i].ok) b.classList.add("ok"); });
+        if (pick.ok) { score++; $("qmsg").textContent = "Sahi jawab!"; }
+        else { o.classList.add("no"); $("qmsg").textContent = "Galat! Sahi jawab green mein hai."; }
+        const rg = $("rg"); if (rg) rg.style.strokeDashoffset = (C * (1 - (qi + 1) / 5)).toFixed(1);
+        const n = $("qn"); n.hidden = false; n.focus({ preventScroll: true });
+        return;
+      }
+      if (e.target.closest("#qn")) { qi++; if (qi < 5) render(); else result(); return; }
+      if (e.target.closest("#qa")) { startRound(); return; }
+      if (e.target.closest("#qs")) {
+        const text = `Maine OTAKU'S CORNER anime quiz mein ${score}/5 score kiya! Tum kitna karoge? ${SITE}`;
+        const msg = $("qsm");
+        try {
+          if (navigator.share) { await navigator.share({ title: "OTAKU'S CORNER quiz", text }); return; }
+          await navigator.clipboard.writeText(text);
+          msg.textContent = "Copy ho gaya! Ab WhatsApp ya Instagram pe paste karo.";
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+          msg.textContent = text;
+        }
+      }
+    });
+    showBest();
+    startRound();
+  } catch (e) { console.warn(e); }
+
+  // Live YouTube data: subscriber count, newest upload, Shorts and Videos tabs
+  if (KEY && KEY !== "PASTE_YOUR_KEY_HERE") {
+    const subs = $("subs");
+    const clean = t => t.replace(/\s*#[A-Za-z]\w*/g, "").replace(/\s{2,}/g, " ").trim() || t;
+    const ago = iso => {
+      const d = Math.floor((Date.now() - new Date(iso)) / 864e5);
+      if (!(d >= 0)) return "";
+      if (d < 1) return "Aaj";
+      if (d < 2) return "Kal";
+      if (d < 7) return d + " din pehle";
+      if (d < 30) { const w = Math.floor(d / 7); return w === 1 ? "1 hafta pehle" : w + " hafte pehle"; }
+      if (d < 365) { const m = Math.floor(d / 30); return m === 1 ? "1 mahina pehle" : m + " mahine pehle"; }
+      return Math.floor(d / 365) + " saal pehle";
+    };
+    const views = n => n ? new Intl.NumberFormat("en-IN", { notation: "compact", maximumFractionDigits: 1 }).format(n) + " views" : "";
+    const meta = v => [ago(v.at), views(v.views)].filter(Boolean).join(", ");
+    const secs = iso => {
+      const m = /P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?)?/.exec(iso || "") || [];
+      return (+m[1] || 0) * 86400 + (+m[2] || 0) * 3600 + (+m[3] || 0) * 60 + (+m[4] || 0);
+    };
+    const yt = async (path, params) => {
+      const u = new URL("https://www.googleapis.com/youtube/v3/" + path);
+      for (const [k, v] of Object.entries({ ...params, key: KEY })) u.searchParams.set(k, v);
+      const r = await fetch(u);
+      if (!r.ok) throw new Error("YouTube API " + r.status);
+      return r.json();
+    };
+    const S = { subs: null, uploads: "", token: null, items: [], tab: "S", shown: { S: 8, V: 6 }, step: { S: 8, V: 6 }, busy: false };
+    const addPage = async () => {
+      const pl = await yt("playlistItems", { part: "snippet,contentDetails", playlistId: S.uploads, maxResults: "50", ...(S.token ? { pageToken: S.token } : {}) });
+      S.token = pl.nextPageToken || null;
+      const its = (pl.items || []).filter(i => i.contentDetails && i.contentDetails.videoId);
+      if (!its.length) return;
+      const vs = await yt("videos", { part: "contentDetails,statistics", id: its.map(i => i.contentDetails.videoId).join(",") });
+      const byId = new Map((vs.items || []).map(v => [v.id, v]));
+      for (const i of its) {
+        const v = byId.get(i.contentDetails.videoId);
+        if (!v) continue; // private or removed
+        const len = secs(v.contentDetails && v.contentDetails.duration);
+        const th = i.snippet.thumbnails || {};
+        S.items.push({
+          id: v.id,
+          title: clean(i.snippet.title || ""),
+          at: i.contentDetails.videoPublishedAt || i.snippet.publishedAt,
+          views: +(v.statistics && v.statistics.viewCount) || 0,
+          short: len > 0 && len <= 180, // YouTube Shorts are up to 3 minutes
+          img: (th.high || th.medium || th.default || {}).url || "",
+          big: (th.maxres || th.standard || th.high || th.medium || {}).url || ""
+        });
+      }
+    };
+    const load = async () => {
+      try {
+        const c = JSON.parse(store.get("oc-yt3") || "null");
+        if (c && Date.now() - c.t < 30 * 60e3 && c.d.items.length) { Object.assign(S, c.d); return; }
+      } catch (e) {}
+      const ch = await yt("channels", { part: "statistics,contentDetails", forHandle: HANDLE });
+      const c = ch.items && ch.items[0];
+      if (!c) throw new Error("Channel not found");
+      S.subs = c.statistics.hiddenSubscriberCount ? null : +c.statistics.subscriberCount;
+      S.uploads = c.contentDetails.relatedPlaylists.uploads;
+      await addPage();
+      store.set("oc-yt3", JSON.stringify({ t: Date.now(), d: { subs: S.subs, uploads: S.uploads, token: S.token, items: S.items } }));
+    };
+    const thumb = (cls, src) =>
+      `<span class="th${cls}">${src ? `<img src="${esc(src)}" alt="" loading="lazy" decoding="async">` : ""}<span class="play" aria-hidden="true"></span></span>`;
+    const card = (v, k) =>
+      `<button class="card" type="button" data-id="${esc(v.id)}" style="--i:${k % 12}">${thumb(v.short ? " s" : "", v.img)}` +
+      `<span class="cb"><strong>${esc(v.title)}</strong><span class="note">${esc(meta(v))}</span></span></button>`;
+    const grid = $("grid"), more = $("more"), empty = $("empty");
+    const list = () => S.items.filter(v => (S.tab === "S") === v.short);
+    let drawn = 0;
+    const fixImgs = el => el.querySelectorAll("img").forEach(im => im.addEventListener("error", () => im.remove(), { once: true }));
+    const drawGrid = reset => {
+      const all = list(), upto = Math.min(all.length, S.shown[S.tab]);
+      if (reset) { grid.className = "grid" + (S.tab === "S" ? " s" : ""); grid.innerHTML = ""; drawn = 0; }
+      const tmp = document.createElement("div");
+      tmp.innerHTML = all.slice(drawn, upto).map((v, k) => card(v, k)).join("");
+      fixImgs(tmp);
+      grid.append(...tmp.children);
+      drawn = upto;
+      empty.hidden = all.length > 0 || !!S.token;
+      more.hidden = !(all.length > drawn || S.token);
+    };
+    const setTab = t => {
+      S.tab = t;
+      $("tS").setAttribute("aria-selected", String(t === "S"));
+      $("tV").setAttribute("aria-selected", String(t === "V"));
+      $("tabs").classList.toggle("v", t === "V");
+      drawGrid(true);
+    };
+    const drawFeat = () => {
+      const v = S.items[0];
+      if (!v) return;
+      const f = $("feat");
+      f.innerHTML = `<div class="neon"><button class="feat${v.short ? " s" : ""}" type="button" data-id="${esc(v.id)}">${thumb(v.short ? " s" : "", v.short ? v.img : v.big)}` +
+        `<span class="fb"><span class="tag">Naya</span><strong>${esc(v.title)}</strong><span class="note">${esc(meta(v))}</span></span></button></div>`;
+      fixImgs(f);
+    };
+    const openFrom = e => {
+      const b = e.target.closest("[data-id]");
+      if (!b) return;
+      const v = S.items.find(x => x.id === b.dataset.id);
+      if (v) player.open(v.id, v.title, v.short);
+    };
+    $("feat").addEventListener("click", openFrom);
+    grid.addEventListener("click", openFrom);
+    $("tS").addEventListener("click", () => setTab("S"));
+    $("tV").addEventListener("click", () => setTab("V"));
+    more.addEventListener("click", async () => {
+      if (S.busy) return;
+      S.shown[S.tab] += S.step[S.tab];
+      let tries = 0;
+      if (list().length < S.shown[S.tab] && S.token) {
+        S.busy = true;
+        more.textContent = "Load ho raha hai…";
+        try { while (list().length < S.shown[S.tab] && S.token && tries++ < 3) await addPage(); }
+        catch (err) { console.warn(err); }
+        S.busy = false;
+        more.textContent = "Aur dikhao";
+      }
+      drawGrid(false);
+    });
+    load().then(() => {
+      if (S.subs) { subs.textContent = S.subs.toLocaleString("en-IN"); $("plus").textContent = "+"; }
+      if (S.items.length) {
+        drawFeat();
+        setTab(S.items[0].short ? "S" : "V");
+        $("st").hidden = true;
+        $("live").hidden = false;
+        $("tabs").hidden = false;
+        $("feat").classList.add("in");
+        $("tabs").classList.add("in");
       }
     }).catch(err => console.warn("Live YouTube data not loaded:", err.message));
   }
