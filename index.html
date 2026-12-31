@@ -565,13 +565,12 @@ footer small{flex-basis:100%;font-size:13px;color:var(--mute)}
   // Nav, progress bar, cursor glow
   try {
     const nav = $("nav"), prog = $("prog"), spot = $("spot");
-    const navObs = new IntersectionObserver(es => nav.classList.toggle("solid", !es[0].isIntersecting), { rootMargin: "-80px 0px 0px 0px" });
-    navObs.observe($("top"));
     let ticking = false;
     const upd = () => {
       ticking = false;
       const max = document.documentElement.scrollHeight - innerHeight;
       prog.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
+      nav.classList.toggle("solid", scrollY > 30);
     };
     addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true });
     upd();
